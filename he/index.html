@@ -29,7 +29,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
     />
-    <link rel="stylesheet" href="/assets/company.css" />
+    <link rel="stylesheet" href="/assets/company.css?v=domain-previews-1" />
   </head>
   <body>
     <a class="skip" href="#main">דילוג לתוכן</a>
@@ -96,6 +96,13 @@
                 שיבוץ טכנאים, היסטוריית ציוד ותיעוד חלקים ושעות. המשרד רואה מה הסתיים, מה חסר ואיזה ביקור דורש
                 המשך טיפול.
               </p>
+              <div class="domain-preview" aria-hidden="true">
+                <div class="preview-input">
+                  <div class="preview-row"><span>ביקור שירות</span><strong>הסתיים</strong></div>
+                  <div class="preview-row"><span>חלקים ושעות</span><strong>תועדו</strong></div>
+                </div>
+                <span class="preview-result">מוכן לבדיקת המשרד</span>
+              </div>
               <a href="/service-operations/he/" class="textlink">לפרטים על תפעול ושירות שטח</a>
             </article>
             <article class="domain">
@@ -119,6 +126,13 @@
                 מדידות, תמונות וממצאים נכנסים לדוח במבנה שהלקוח דורש. הבודק המקצועי יכול להשוות לנתוני המקור,
                 להחזיר להשלמה ולאשר.
               </p>
+              <div class="domain-preview" aria-hidden="true">
+                <div class="preview-input">
+                  <div class="preview-row"><span>מדידה</span><strong><bdi>4.2 bar</bdi></strong></div>
+                  <div class="preview-row"><span>תמונות</span><strong>2 צורפו</strong></div>
+                </div>
+                <span class="preview-result">טיוטת הדוח מוכנה לבדיקה</span>
+              </div>
               <a href="/inspection-quality/he/" class="textlink">לפרטים על בדיקות ובקרת איכות</a>
             </article>
             <article class="domain">
@@ -143,6 +157,13 @@
                 צוות הכספים מבחין בין חשבונית במחלוקת, הבטחת תשלום ותשלום שמחכה לאימות. צוות השירות מזהה
                 הזדמנויות לחלפים ולחידוש התקשרות.
               </p>
+              <div class="domain-preview" aria-hidden="true">
+                <div class="preview-input">
+                  <span>הזמנות חלפים</span>
+                  <div class="order-history"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <span class="preview-result">זוהה פער בין הזמנות</span>
+              </div>
               <a href="/revenue-operations/he/" class="textlink">לפרטים על גבייה והכנסות מלקוחות קיימים</a>
             </article>
             <article class="domain">
@@ -155,6 +176,13 @@
               </span>
               <h3>גיוס לקוחות חדשים</h3>
               <p>המערכת מאתרת חברות שיכולות להפוך ללקוחות שלכם, מוצאת את אנשי הקשר המתאימים בכל חברה ומראה איך לפנות אליהם ישירות.</p>
+              <div class="domain-preview" aria-hidden="true">
+                <div class="preview-input">
+                  <div class="preview-row"><span>חברה</span><strong>ספק ציוד תעשייתי</strong></div>
+                  <div class="preview-row"><span>אשת קשר</span><strong>מנהלת מכירות</strong></div>
+                </div>
+                <span class="preview-result">נמצאה כתובת מייל ישירה</span>
+              </div>
               <a href="/outbound/he/" class="textlink">למערכת גיוס הלקוחות</a>
             </article>
           </div>
@@ -181,33 +209,51 @@
               </figure>
             </div>
             <div>
-              <article class="case">
-                <span class="caption">הדגמה אינטראקטיבית</span>
-                <h3>מהמדידה בשטח לדוח שאפשר לאשר</h3>
+              <details class="case">
+                <summary>
+                  <span class="caption">הדגמה אינטראקטיבית</span>
+                  <span class="case-title">מהמדידה בשטח לדוח שאפשר לאשר</span>
+                </summary>
                 <p>
                   פתחו בדיקה לדוגמה, עברו מתצוגת הבודק לתצוגת המשרד והחזירו דוח להשלמה. אפשר לראות מה משתנה
                   בדוח אחרי התיקון.
                 </p>
                 <a href="/field-service/demo/he/" class="textlink">להתנסות בדוח בדיקה</a>
-              </article>
-              <article class="case">
-                <span class="caption">מערכת בפיתוח עצמי</span>
-                <h3>מה קרה אחרי השיחה עם הלקוח?</h3>
+              </details>
+              <details class="case">
+                <summary>
+                  <span class="caption">דוגמה מחלפים ושירות</span>
+                  <span class="case-title">מה עושים כשלקוח קבוע מפסיק להזמין חלפים?</span>
+                </summary>
+                <ol class="case-sequence">
+                  <li>בהיסטוריית ההזמנות רואים שלקוח נהג להזמין את אותו חלק בכל שנה. השנה ההזמנה לא הגיעה.</li>
+                  <li>צוות השירות בודק לאיזו מכונה החלק מתאים ומאשר הודעה קצרה ששואלת אם הלקוח צריך חלק חלופי.</li>
+                  <li>אם הלקוח מבקש הצעת מחיר, הבקשה מגיעה לצוות החלפים עם פרטי המכונה והחלק. הצוות יכול להכין הצעה.</li>
+                </ol>
+                <a href="/aftermarket/he/#ex-title" class="textlink">לדוגמה של בקשת הצעת מחיר</a>
+              </details>
+              <details class="case">
+                <summary>
+                  <span class="caption">מערכת בפיתוח עצמי</span>
+                  <span class="case-title">מה קרה אחרי השיחה עם הלקוח?</span>
+                </summary>
                 <p>
                   במערכת ה־CRM של MeetingScheduled אפשר לראות את היסטוריית השיחות, את שלב המכירה ואת הפעולה
                   הבאה בכרטיס הליד. איש המכירות הבא רואה היכן השיחה נעצרה.
                 </p>
                 <a href="/eyal/he/projects/crm-revenue-systems/" class="textlink">לצפייה במערכת ובסרטון</a>
-              </article>
-              <article class="case">
-                <span class="caption">תרחיש מתוך הדגמת גבייה</span>
-                <h3>הלקוח אומר ששילם. מי בודק את זה?</h3>
+              </details>
+              <details class="case">
+                <summary>
+                  <span class="caption">תרחיש מתוך הדגמת גבייה</span>
+                  <span class="case-title">הלקוח אומר ששילם. מי בודק את זה?</span>
+                </summary>
                 <p>
                   הדיווח משויך לחשבונית, האסמכתה מתועדת והעניין מועבר לבדיקת הכספים. כך נשמר ההבדל בין דברי
                   הלקוח לבין תשלום שאומת.
                 </p>
                 <a href="/revenue-operations/he/#example" class="textlink">לדוגמת הטיפול בחשבונית</a>
-              </article>
+              </details>
             </div>
           </div>
         </div>
@@ -384,6 +430,6 @@
         d.getElementsByTagName("head")[0].appendChild(s);
       })();
     </script>
-    <script src="/assets/service-example.js" defer></script>
+    <script src="/assets/service-example.js?v=domain-previews-1" defer></script>
   </body>
 </html>

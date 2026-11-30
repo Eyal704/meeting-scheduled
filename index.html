@@ -29,7 +29,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
     />
-    <link rel="stylesheet" href="/assets/company.css" />
+    <link rel="stylesheet" href="/assets/company.css?v=domain-previews-1" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -97,6 +97,13 @@
                 Scheduling, asset history, parts and labour in one service record. The office can see which
                 visits are complete, what is missing and who owns the follow-up.
               </p>
+              <div class="domain-preview" aria-hidden="true">
+                <div class="preview-input">
+                  <div class="preview-row"><span>Service visit</span><strong>Completed</strong></div>
+                  <div class="preview-row"><span>Parts and hours</span><strong>Logged</strong></div>
+                </div>
+                <span class="preview-result">Ready for office review</span>
+              </div>
               <a href="/service-operations/" class="textlink">Explore service operations</a>
             </article>
             <article class="domain">
@@ -120,6 +127,13 @@
                 Readings, photos and findings feed the required report format. A qualified reviewer can check
                 source data, return a report for correction and sign off.
               </p>
+              <div class="domain-preview" aria-hidden="true">
+                <div class="preview-input">
+                  <div class="preview-row"><span>Reading</span><strong><bdi>4.2 bar</bdi></strong></div>
+                  <div class="preview-row"><span>Photos</span><strong>2 attached</strong></div>
+                </div>
+                <span class="preview-result">Draft report ready for review</span>
+              </div>
               <a href="/inspection-quality/" class="textlink">Explore inspection and quality</a>
             </article>
             <article class="domain">
@@ -144,6 +158,13 @@
                 Finance can distinguish disputes from promises to pay and payments awaiting verification.
                 Service teams can identify customers due for parts or a renewal.
               </p>
+              <div class="domain-preview" aria-hidden="true">
+                <div class="preview-input">
+                  <span>Parts orders</span>
+                  <div class="order-history"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <span class="preview-result">Missed reorder flagged</span>
+              </div>
               <a href="/revenue-operations/" class="textlink">Explore collections and customer revenue</a>
             </article>
             <article class="domain">
@@ -156,6 +177,13 @@
               </span>
               <h3>New customer acquisition</h3>
               <p>Find companies that could become your next customers, identify the right people at each company and see how to reach them directly.</p>
+              <div class="domain-preview" aria-hidden="true">
+                <div class="preview-input">
+                  <div class="preview-row"><span>Company</span><strong>Industrial supplier</strong></div>
+                  <div class="preview-row"><span>Contact</span><strong>Head of sales</strong></div>
+                </div>
+                <span class="preview-result">Direct email available</span>
+              </div>
               <a href="/outbound/" hreflang="en" class="textlink">Explore Outbound Sales</a>
             </article>
           </div>
@@ -188,18 +216,34 @@
               </figure>
             </div>
             <div>
-              <article class="case">
-                <span class="caption">Interactive demo</span>
-                <h3>From a field reading to an approved report</h3>
+              <details class="case">
+                <summary>
+                  <span class="caption">Interactive demo</span>
+                  <span class="case-title">From a field reading to an approved report</span>
+                </summary>
                 <p>
                   Try an inspection, switch to the office view and send a report back for correction. See what
                   changes in the report when the reading is corrected.
                 </p>
                 <a href="/field-service/demo/" class="textlink">Try the inspection demo</a>
-              </article>
-              <article class="case">
-                <span class="caption">Our own operating software</span>
-                <h3>What happened after the customer call?</h3>
+              </details>
+              <details class="case">
+                <summary>
+                  <span class="caption">Parts and service example</span>
+                  <span class="case-title">When a regular parts customer stops ordering</span>
+                </summary>
+                <ol class="case-sequence">
+                  <li>The order history shows a customer used to buy the same part every year. This year, no order came in.</li>
+                  <li>The service team checks which machine the part fits and approves a short message asking whether the customer needs a replacement.</li>
+                  <li>If the customer asks for a price, the parts team receives the request with the machine and part details so it can prepare a quote.</li>
+                </ol>
+                <a href="/aftermarket/#ex-title" class="textlink">See the parts enquiry example</a>
+              </details>
+              <details class="case">
+                <summary>
+                  <span class="caption">Our own operating software</span>
+                  <span class="case-title">What happened after the customer call?</span>
+                </summary>
                 <p>
                   The MeetingScheduled CRM keeps the call history, deal stage and next action together on the
                   lead record. See how the next person can pick up the conversation.
@@ -207,16 +251,18 @@
                 <a href="/eyal/projects/crm-revenue-systems/" class="textlink"
                   >View the CRM and walkthrough</a
                 >
-              </article>
-              <article class="case">
-                <span class="caption">Collections demonstration</span>
-                <h3>A customer says they paid. Who checks?</h3>
+              </details>
+              <details class="case">
+                <summary>
+                  <span class="caption">Collections demonstration</span>
+                  <span class="case-title">A customer says they paid. Who checks?</span>
+                </summary>
                 <p>
                   A payment reference is recorded against the invoice and routed to finance for review. The
                   customer’s statement and the verified payment remain distinct.
                 </p>
                 <a href="/revenue-operations/#example" class="textlink">Explore the invoice example</a>
-              </article>
+              </details>
             </div>
           </div>
         </div>
@@ -399,6 +445,6 @@
         d.getElementsByTagName("head")[0].appendChild(s);
       })();
     </script>
-    <script src="/assets/service-example.js" defer></script>
+    <script src="/assets/service-example.js?v=domain-previews-1" defer></script>
   </body>
 </html>
