@@ -11,3 +11,26 @@
 @media(max-width:780px){.kpis>button{padding:9px 8px}}
 .versions{display:flex;align-items:center;gap:4px;background:#e8ebdf;padding:3px;border-radius:20px}.versions button{background:transparent;color:var(--sub);border:0;font:inherit;font-weight:520;border-radius:16px;padding:5px 12px}.versions button[aria-pressed=true]{background:var(--forest);color:white}.versions bdi{font-variant-numeric:tabular-nums;font-size:.81em;margin-inline-start:3px}.after{position:absolute;inset:auto 0 11%;display:flex;align-items:center;justify-content:center;gap:8px}.after[hidden]{display:none}.after a,.after button{border:0;border-radius:24px;padding:10px 19px;font:inherit;font-weight:600;background:var(--lime);color:#183224;text-decoration:none}.after button{background:#fff}.versions button:hover{text-decoration:underline}
 @media(max-width:600px){.versions button{padding:5px 8px}.filmfoot{align-items:center}.after a,.after button{font-size:.77rem;padding:6px 11px}}
+
+/* The cash meeting and the working case share the same live balances. */
+:root{--cream:#f6f4ee;--ink:#17202c}
+body{background:#f6f4ee}
+.top .mark{background:#253eae;color:#fff}.wordmark{color:#344050}
+.player{background:#121c29;border-radius:10px}
+.play,.after a{background:#ffd36d;color:#181d25}.play:hover{background:#ffe5a7}
+.play{bottom:11%;left:5%}.after button{color:#17202c}
+.morning{display:grid;grid-template-columns:0.85fr 1.65fr;gap:clamp(24px,5vw,75px);margin-block:76px 34px;align-items:start}
+.morning h2,.enterprise h2{font-size:clamp(2.4rem,4.2vw,4.4rem);line-height:1.04;letter-spacing:-.055em;margin:12px 0}
+.morning header>p,.enterprise>p{color:#4b5462;font-size:1.06rem;max-width:57ch}
+.memo{border:1px solid #cdd1d7;background:#fff;box-shadow:0 6px 25px #202d4610;overflow:hidden;border-radius:7px}
+.memohead{background:#1b2942;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:17px 22px;gap:10px}
+.memohead small,.memohead strong{display:block}.memohead small{font-size:.77rem;color:#cbd5e6}.memohead strong{font-size:2rem;color:#ffe098;line-height:1.13}.memohead>div+div .num{font-size:1.25rem}
+.reportRow{display:grid;grid-template-columns:1fr .85fr 1.05fr 1.65fr auto;width:100%;text-align:right;align-items:center;padding:12px 16px;gap:10px;border:0;border-top:1px solid #e0e1e3;background:#fff;font-size:.86rem}
+.reportRow strong{font-weight:650}.reportRow small{color:#475668;line-height:1.35}.reportRow i{font-style:normal;color:#2846ae}.reportRow:hover,.reportRow:focus-visible{background:#f2f5ff}
+.research{background:#1a293e}.research .over,.researchlink,.stats strong{color:#ffdc8d}
+.enterprise{padding-block:65px 30px}.enterprise ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:32px 0}.enterprise li{border-top:2px solid #314a89;padding-top:14px}.enterprise b,.enterprise span{display:block}.enterprise span{color:#495668;margin-top:8px}.enterprise .over,.morning .over{color:#304995}
+@media(max-width:850px){.morning{grid-template-columns:1fr;gap:12px;margin-block:44px 26px}.enterprise ol{grid-template-columns:1fr;gap:16px}.enterprise{padding-block:40px 20px}.reportRow{padding:10px 12px}}
+@media(max-width:540px){.reportRow{grid-template-columns:1fr 1fr auto;gap:2px 6px}.reportRow small{grid-column:1/3;grid-row:3}.reportRow span{grid-row:2;grid-column:1/3}.reportRow i{grid-column:3;grid-row:1/4}.memohead{padding:12px}.memohead strong{font-size:1.7rem}.play{bottom:7%;left:4%}.morning header>p{margin:8px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.resetactions{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.reportRow{transition:background .16s ease,color .16s ease}.morning header{padding-block:3px}

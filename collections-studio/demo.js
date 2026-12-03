@@ -11,8 +11,8 @@ movie.addEventListener('play',showVideo);
 let version='short';
 function selectFilm(next){
  if(version===next)return;
- version=next;const long=next==='long';movie.pause();movie.querySelector('source').src=long?'collections.mp4?v=yarden2':'collections-cut.mp4?v=yarden2';movie.querySelector('track').src=long?'captions.vtt?v=yarden2':'captions-cut.vtt?v=yarden2';movie.load();movie.controls=false;
- player.classList.add('cover');play.hidden=false;play.style.display='';$('after').hidden=true;$('runtime').textContent=long?'2:12':'0:57';
+ version=next;const long=next==='long';movie.pause();movie.querySelector('source').src=long?'collections.mp4?v=thursday4':'collections-cut.mp4?v=thursday4';movie.querySelector('track').src=long?'captions.vtt?v=thursday4':'captions-cut.vtt?v=thursday4';movie.load();movie.controls=false;
+ player.classList.add('cover');play.hidden=false;play.style.display='';$('after').hidden=true;$('runtime').textContent=long?'3:42':'1:37';
  $('shortFilm').setAttribute('aria-pressed',String(!long));$('longFilm').setAttribute('aria-pressed',String(long));
 }
 $('shortFilm').onclick=()=>selectFilm('short');$('longFilm').onclick=()=>selectFilm('long');
@@ -54,7 +54,24 @@ function summary(a){
  return ({conflict:'בדיקת משרד לפני כל פנייה. חשבונית עבודות ויתרת כרטסת אפס.',reply:'אחראית הגבייה בודקת את האסמכתה מול החשבוניות.',claimed:'ממתינים לאסמכתה ולהתאמה. רצף החיוג הושהה.',dispute:'משימת משרד עם סיכום המחלוקת. רצף החיוג נעצר.',form:'המשרד עוקב אחרי קליטת הרשאה לחיובים השוטפים. חוב קודם מטופל בנפרד.',wrong:'המשרד מאמת איש קשר חדש לפני מסירת מידע כספי.',limit:'התיק עבר למשרד לאחר שמוצתה מכסת הניסיונות.',stop:'בקשת ההפסקה מתועדת. אין פנייה אוטומטית נוספת.',closed:'יתרת החשבוניות שנבחרו היא אפס. המעקב הושלם.',partial:'יתרה חלקית נותרה פתוחה. המשרד בודק אותה לפני המשך טיפול.',office:'המשרד בודק ומחליט על הצעד הבא.'})[a.state];
 }
 function button(action,label,cls='btn'){return '<button class="'+cls+'" data-act="'+action+'">'+esc(label)+'</button>'}
+function renderReport(){
+ const items=Object.entries(accounts);
+ const open=items.reduce((n,[,a])=>n+bal(a),0);
+ const promised=items.filter(([,a])=>a.state==='promise'&&a.due<='2026-12-17').reduce((n,[,a])=>n+bal(a),0);
+ const rows=items.map(([id,a])=>{
+  const note=a.state==='promise'?'התחייבות ליום '+dateLabel(a.due):statuses[a.state];
+  const next=schedule(a);
+  const action=a.state==='conflict'?'הנהלת חשבונות בודקת פער בכרטסת':a.state==='promise'?'כספים יבדקו את החשבוניות לאחר המועד':next?.kind==='call'?'שיחה מתוכננת ליום '+dateLabel(next.date):summary(a);
+  return '<button class="reportRow" data-case="'+id+'"><strong>'+a.name+'</strong><bdi>'+money(bal(a))+'</bdi><span>'+esc(note)+'</span><small>'+esc(action)+'</small><i aria-hidden="true">←</i></button>';
+ }).join('');
+ $('report').innerHTML='<div class="memohead"><div><small>הובטח עד חמישי · 17.12</small><strong>'+amount(promised)+'</strong></div><div><small>יתרה פתוחה בכל התיקים</small>'+amount(open)+'</div></div><div class="reportRows">'+rows+'</div>';
+}
+$('report').onclick=e=>{
+ const b=e.target.closest('[data-case]');if(!b)return;
+ active=b.dataset.case;tab='flow';render();$('card').setAttribute('tabindex','-1');$('card').focus({preventScroll:true});$('card').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+};
 function render(){
+ renderReport();
  const a=cur(),all=Object.values(accounts),total=all.reduce((n,x)=>n+bal(x),0),review=all.filter(x=>x.review).reduce((n,x)=>n+bal(x),0);
  $('kpis').innerHTML=[['יתרה פתוחה בחשבוניות',total],['הוסדר בחשבוניות',18600-total],['מתוך הפתוח, בבירור',review]].map(([k,v],i)=>'<button data-kpi="'+i+'"><small>'+k+'</small>'+amount(v)+'</button>').join('');
  $('accounts').innerHTML=Object.entries(accounts).map(([k,x])=>'<button class="acct" data-id="'+k+'" aria-pressed="'+(k===active)+'"><b>'+x.name+'</b><small>'+statuses[x.state]+' · <bdi>'+money(bal(x))+'</bdi></small></button>').join('');
@@ -106,7 +123,7 @@ function act(k){
  if(k==='call'&&canCall(a)){a.choice=true;notify('בחרו את תוצאת השיחה.')}
  if(k==='pause'){a.paused=!a.paused;a.choice=false;log(a,a.paused?'המשרד השהה את החיוג':'המשרד חידש את החיוג');notify('הגדרת התיק עודכנה.')}
  if(k==='reply'){a.formResponse=a.state==='form';a.state='reply';a.review=true;a.date=shift(a.date,1);log(a,a.formResponse?'התקבל מייל עם טופס חתום':'התקבלה אסמכתה בוואטסאפ',a.formResponse?'הטופס הועבר למשרד לאימות הקליטה.':'התשובה שויכה לכרטיס. נדרשת התאמה לחשבוניות.');notify('התקבלה תשובה. החיוג הושהה.');}
- if(k==='record'){modal('פתיחת שיחה בקולה של ירדן','<p>כך ירדן פותחת את שיחת ההדגמה ומוודאת עם מי היא מדברת. השיחה שבחרתם נרשמת כהדמיה ביומן.</p><audio controls src="yarden-excerpt.mp3?v=yarden2"></audio><p>ירדן: ״שלום, מדברת ירדן מצמרת מעליות. אני מדברת עם רונית?״</p>');return}
+ if(k==='record'){modal('פתיחת שיחה בקולה של ירדן','<p>כך ירדן פותחת את שיחת ההדגמה ומוודאת עם מי היא מדברת. השיחה שבחרתם נרשמת כהדמיה ביומן.</p><audio controls src="yarden-excerpt.mp3?v=thursday4"></audio><p>ירדן: ״שלום, מדברת ירדן מצמרת מעליות. אני מדברת עם רונית?״</p>');return}
  if(k==='verify'){
  modal('בדיקת החשבוניות בפריוריטי','<p>בחרו איזו תוצאה מחזיר מקור הנתונים בדוגמה. רק תשובה מלאה על החשבוניות שנבחרו מעדכנת את היתרה.</p><div class="dialogactions">'+button('settled','החשבוניות הוסדרו','primary')+button('part','חצי מהיתרה הוסדר')+button('stale','המקור אינו עדכני')+'</div>');return
  }
@@ -135,7 +152,15 @@ $('kpis').onclick=e=>{
 $('globalBtn').onclick=()=>{policy.paused=!policy.paused;Object.values(accounts).forEach(a=>a.choice=false);notify(policy.paused?'כל החיוגים מושהים. בדיקות יתרה ממשיכות.':'החיוג חודש לתיקים שעומדים בתנאים.');render()};
 $('policyBtn').onclick=()=>{modal('מדיניות החיוג בדוגמה','<p>התור משתמש בשעון ישראל, בימים א׳–ה׳ ובחלון 16:00–18:00. אפשר לשנות את הרווח בין ניסיונות ואת המכסה.</p><form id="settings"><label>מכסת ניסיונות ללא מענה <input type="number" id="max" min="1" max="20" required value="'+policy.max+'"></label><label>ימים בין ניסיונות <input type="number" id="gap" min="1" max="14" required value="'+policy.gap+'"></label><button class="primary">שמירת מדיניות</button></form>');$('settings').onsubmit=e=>{e.preventDefault();policy.max=+$('max').value;policy.gap=+$('gap').value;for(const a of Object.values(accounts)){if(a.state==='retry'&&a.attempts>=policy.max){a.state='limit';a.review=true;a.choice=false;log(a,'מכסת הניסיונות מוצתה לפי המדיניות החדשה')}}dismiss();notify('המדיניות עודכנה בתור הדוגמה.');render()}};
 $('reset').onclick=()=>{accounts=fresh();active='garden';policy={max:6,gap:3,paused:false};tab='flow';notify('שלושת תיקי הדוגמה אופסו.');render()};
-render();
+// Open on the Monday afternoon shown in the film. Use the same transitions as an interactive call.
+function showMonday(){
+ accounts=fresh();policy={max:6,gap:3,paused:false};
+ for(const [id,outcome] of [['garden','promise'],['cedar','retry']]){
+  active=id;cur().choice=true;answer(outcome);
+ }
+ active='garden';tab='flow';notify('מוצג מצב התיקים לאחר השיחות ביום שני.');render();
+}
+$('snapshot').onclick=showMonday;showMonday();
 
 function seekFromLink(){
  const query=new URLSearchParams(location.search),raw=query.get('t');if(raw!==null||query.get('film')==='full')selectFilm(query.get('film')==='short'?'short':'long');if(raw===null)return;
