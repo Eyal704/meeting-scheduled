@@ -11,8 +11,8 @@ movie.addEventListener('play',showVideo);
 let version='short';
 function selectFilm(next){
  if(version===next)return;
- version=next;const long=next==='long';movie.pause();movie.querySelector('source').src=long?'collections.mp4':'collections-cut.mp4';movie.querySelector('track').src=long?'captions.vtt':'captions-cut.vtt';movie.load();movie.controls=false;
- player.classList.add('cover');play.hidden=false;play.style.display='';$('after').hidden=true;$('runtime').textContent=long?'2:20':'0:58';
+ version=next;const long=next==='long';movie.pause();movie.querySelector('source').src=long?'collections.mp4?v=yarden2':'collections-cut.mp4?v=yarden2';movie.querySelector('track').src=long?'captions.vtt?v=yarden2':'captions-cut.vtt?v=yarden2';movie.load();movie.controls=false;
+ player.classList.add('cover');play.hidden=false;play.style.display='';$('after').hidden=true;$('runtime').textContent=long?'2:12':'0:57';
  $('shortFilm').setAttribute('aria-pressed',String(!long));$('longFilm').setAttribute('aria-pressed',String(long));
 }
 $('shortFilm').onclick=()=>selectFilm('short');$('longFilm').onclick=()=>selectFilm('long');
@@ -106,7 +106,7 @@ function act(k){
  if(k==='call'&&canCall(a)){a.choice=true;notify('בחרו את תוצאת השיחה.')}
  if(k==='pause'){a.paused=!a.paused;a.choice=false;log(a,a.paused?'המשרד השהה את החיוג':'המשרד חידש את החיוג');notify('הגדרת התיק עודכנה.')}
  if(k==='reply'){a.formResponse=a.state==='form';a.state='reply';a.review=true;a.date=shift(a.date,1);log(a,a.formResponse?'התקבל מייל עם טופס חתום':'התקבלה אסמכתה בוואטסאפ',a.formResponse?'הטופס הועבר למשרד לאימות הקליטה.':'התשובה שויכה לכרטיס. נדרשת התאמה לחשבוניות.');notify('התקבלה תשובה. החיוג הושהה.');}
- if(k==='record'){modal('קטע משיחת ההדגמה של ירדן','<p>קטע הקול המקורי המופיע בסרט ממחיש את זיהוי איש הקשר. השיחה שבחרתם נרשמת כהדמיה ביומן.</p><audio controls src="yarden-excerpt.mp3"></audio><p>לקוחה: ״הלו?״<br>ירדן: ״שלום, מדברת ירדן מצמרת מעליות. אני מדברת עם רונית?״<br>לקוחה: ״כן.״</p>');return}
+ if(k==='record'){modal('פתיחת שיחה בקולה של ירדן','<p>כך ירדן פותחת את שיחת ההדגמה ומוודאת עם מי היא מדברת. השיחה שבחרתם נרשמת כהדמיה ביומן.</p><audio controls src="yarden-excerpt.mp3?v=yarden2"></audio><p>ירדן: ״שלום, מדברת ירדן מצמרת מעליות. אני מדברת עם רונית?״</p>');return}
  if(k==='verify'){
  modal('בדיקת החשבוניות בפריוריטי','<p>בחרו איזו תוצאה מחזיר מקור הנתונים בדוגמה. רק תשובה מלאה על החשבוניות שנבחרו מעדכנת את היתרה.</p><div class="dialogactions">'+button('settled','החשבוניות הוסדרו','primary')+button('part','חצי מהיתרה הוסדר')+button('stale','המקור אינו עדכני')+'</div>');return
  }
