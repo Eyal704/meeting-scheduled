@@ -39,6 +39,14 @@ W.sim=el=>{
  for(const k in S){const b=$(`<button type="button" data-k="${k}">${S[k][0]}</button>`);b.onclick=()=>{el.hand=1;run(k)};o.append(b)}
  run('pay',true);el.replay=()=>el.hand||run('pay')};
 
+/* ---------- ירדן ---------- */
+const YD=[['יודעת מי חייב, וכמה.','₪4,680','6 חשבוניות פתוחות',24,15],['יודעת עם מי לדבר.','רונית לוי','אחראית תשלומים',77,15],['מתקשרת ומתאמת תשלום.','שיחה','תשלום עד חמישי',17,50],['שולחת פרטים בוואטסאפ ובמייל.','וואטסאפ ומייל','פרטי תשלום יצאו',83,50],['ורואה כשהכסף נכנס לבנק.','₪4,680 נכנסו','החוב נסגר',50,86]];
+W.yarden=el=>{const g=$(`<div class="yar"><div class="yd"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${YD.map(d=>`<path pathLength="1" vector-effect="non-scaling-stroke" d="M50 50L${d[3]} ${d[4]}"/>`).join('')}</svg><div class="orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>${YD.map(d=>`<div class="yn" style="left:${d[3]}%;top:${d[4]}%"><b>${d[1]}</b>${d[2]}</div>`).join('')}</div><div class="yl">${YD.map(d=>`<button type="button">${d[0]}</button>`).join('')}</div></div>`);el.append(g);
+ const L=[...g.querySelectorAll('.yl button')],N=[...g.querySelectorAll('.yn')],P=[...g.querySelectorAll('path')];let tk=0;
+ const show=(i,upto)=>{L.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('wait',k>upto)});N.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('wait',k>upto)});P.forEach((p,k)=>p.classList.toggle('wait',k>upto))};
+ const play=()=>{if(still)return;const me=++tk;show(-1,-1);YD.forEach((_,i)=>setTimeout(()=>{if(me!==tk)return;show(i,i);i===4?snd.ok():snd.step(i)},500+i*950))};
+ L.forEach((b,i)=>b.onclick=()=>{el.hand=1;tk++;show(i,4);i===4?snd.ok():snd.tick()});show(4,4);el.replay=()=>el.hand||play();el.enter=()=>{el.hand=0;play()}};
+
 /* ---------- איך נוח לכם לשלם ---------- */
 const PI={auth:'M19 8a8 8 0 0 0-14-1M5 3v4h4M5 16a8 8 0 0 0 14 1M19 21v-4h-4',bank:'M3 10l9-6 9 6zM5 13v5M10 13v5M14 13v5M19 13v5M3 21h18',chq:'M3 6h18v12H3zM6 10h6M6 14h4M14 14l2 2 3-4'};
 const PO={auth:['הרשאה לחיוב חשבון','ממלאים פעם אחת','התשלום הבא יורד לבד.',[['16:20','רונית מילאה הרשאה',''],['16:21','המשרד קיבל אותה לאישור בבנק',''],['1.1','החיוב הראשון','בלי תזכורת ובלי שיחה']]],
