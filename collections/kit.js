@@ -9,6 +9,10 @@ const snd={tick:()=>tone(1500,.05,.05,'triangle'),msg:()=>{tone(1174,.14);tone(1
 window.K={snd,set mute(v){mute=v},get mute(){return mute}};
 const W={};
 
+/* ---------- הסכום שרץ ---------- */
+W.money=el=>{const f=v=>'₪'+Math.round(v).toLocaleString('en-US'),b=$('<b class="money">₪2,000,000</b>');el.append(b);if(still)return;const st=[9e5,2e6,1e7],T=1250,e=x=>x>=1?1:1-2**(-11*x);const s0=performance.now();
+ const run=now=>{const t=(now-s0)%(T*3+2600),i=Math.min(2,Math.floor(t/T)),u=t-i*T,o=Math.max(0,t-T*3+150);b.textContent=f(i===2&&o?st[2]+o*1480+o*o*.6:(i?st[i-1]:0)+(st[i]-(i?st[i-1]:0))*e(u/420));requestAnimationFrame(run)};requestAnimationFrame(run)};
+
 /* ---------- מה רונית ענתה ---------- */
 const D=['יום ה׳ 10.12 · 16:10','יום א׳ 13.12 · 17:20','יום ד׳ 16.12 · 16:40'];
 const S={
