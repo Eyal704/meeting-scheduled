@@ -39,6 +39,15 @@ W.sim=el=>{
  for(const k in S){const b=$(`<button type="button" data-k="${k}">${S[k][0]}</button>`);b.onclick=()=>{el.hand=1;run(k)};o.append(b)}
  run('pay',true);el.replay=()=>el.hand||run('pay')};
 
+/* ---------- איך נוח לכם לשלם ---------- */
+const PI={auth:'M19 8a8 8 0 0 0-14-1M5 3v4h4M5 16a8 8 0 0 0 14 1M19 21v-4h-4',bank:'M3 10l9-6 9 6zM5 13v5M10 13v5M14 13v5M19 13v5M3 21h18',chq:'M3 6h18v12H3zM6 10h6M6 14h4M14 14l2 2 3-4'};
+const PO={auth:['הרשאה לחיוב חשבון','ממלאים פעם אחת','התשלום הבא יורד לבד.',[['16:20','רונית מילאה הרשאה',''],['16:21','המשרד קיבל אותה לאישור בבנק',''],['1.1','החיוב הראשון','בלי תזכורת ובלי שיחה']]],
+ bank:['העברה בנקאית','עם קוד שמזהה אתכם','יודעים ממי הכסף.',[['16:20','רונית קיבלה את הפרטים','קוד 7306'],['11:20','הכסף נכנס','הקוד זיהה את ברוש הפצה'],['11:20','החשבוניות נסגרו','']]],
+ chq:['צילום צ׳ק','מצלמים ושולחים','הצ׳ק לא הולך לאיבוד.',[['16:20','רונית צילמה צ׳ק','₪2,300, לפירעון 15.12'],['16:20','הפרטים נכנסו לתיק','רונית קיבלה אישור'],['15.12','בדיקה שהצ׳ק נפרע','']]]};
+W.pay=el=>{const g=$('<div class="pay"><div class="po" role="group" aria-label="דרכי תשלום"></div><div class="file" aria-live="polite"><h3></h3><ul class="log"></ul></div></div>');el.append(g);const q=s=>g.querySelector(s);let tk=0;
+ const run=(k,fast)=>{const me=++tk;[...q('.po').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));q('h3').innerHTML=`<span class="in">${PO[k][2]}</span>`;q('.log').innerHTML='';PO[k][3].forEach((l,i)=>setTimeout(()=>{if(me!==tk)return;q('.log').append($(`<li class="in"><time>${l[0]}</time><div><b>${l[1]}</b><span>${l[2]}</span></div></li>`));if(!fast)i===2?snd.ok():snd.tick()},fast?0:260+i*480))};
+ for(const k in PO){const b=$(`<button type="button" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PI[k]}"/></svg><span><b>${PO[k][0]}</b>${PO[k][1]}</span></button>`);b.onclick=()=>run(k);q('.po').append(b)}run('auth',true)};
+
 /* ---------- מתי חוזרים ---------- */
 W.policy=el=>{const HD=['א׳','ב׳','ג׳','ד׳','ה׳'];const st={n:6,g:3,h:16,d:[1,1,1,1,1],on:true};
  const r=$(`<div class="pol"><div class="ctl"><label>כמה ניסיונות<output class="on"></output><input id="p-n" type="range" min="2" max="8"></label><label>כל כמה ימים<output class="og"></output><input id="p-g" type="range" min="1" max="7"></label><label>באיזו שעה<output class="oh"></output><input id="p-h" type="range" min="9" max="18"></label><div class="days" role="group" aria-label="ימי חיוג"></div><button type="button" class="sw" role="switch" aria-checked="true"></button></div><ol class="sched"></ol></div>`);el.append(r);const q=s=>r.querySelector(s);
