@@ -39,8 +39,18 @@ W.sim=el=>{
  for(const k in S){const b=$(`<button type="button" data-k="${k}">${S[k][0]}</button>`);b.onclick=()=>{el.hand=1;run(k)};o.append(b)}
  run('pay',true);el.replay=()=>el.hand||run('pay')};
 
+/* ---------- גיול חובות → לקוחות → כרטיס ---------- */
+const AG=[['עד 30 יום',318200,0,'#F3B9C7'],['30 יום ומעלה',966400,30,'#DE8AA0'],['60 יום ומעלה',742900,60,'#CE607D'],['90 יום ומעלה',603500,90,'#B44861'],['180 יום ומעלה',284700,180,'#7A2A42']];
+const AC=[['רשת ערמון',97,44100,'הבטיחו לחמישי','יוסי, כספים',[['הבטיחו לחמישי','בדיקה ביום ו׳']]],['ארז הנדסה',61,27300,'בבירור','מירב',[['חיוב כפול','אצל הנהלת חשבונות']]],['אלה לוגיסטיקה',22,18760,'הבטיחו לחמישי','דורית',[['ישלמו חצי','בדיקה ביום ו׳']]],['מרפאת שקד',45,12480,'הבטיחו לחמישי','ד״ר ענת',[['פתחו את הקישור','עוד לא שילמו']]],['סטודיו דקל',52,8915,'שיחה היום 17:20','נטע',[['לא ענתה','ניסיון 2 היום']]],['ברוש הפצה',34,4680,'שיחה היום 16:10','רונית לוי',[['הבטיחו באוקטובר','ירדן חוזרת אליהם היום'],['הצ׳ק ממאי','נפרע ושויך'],['ההעברה של י. כהן','זו רונית']]],['דפוס תמר',187,1440,'שיחה היום 16:40','שלומי',[['חוב ישן','ההזמנה הבאה מסומנת']]]];
+W.aging=el=>{let d=30,c=5;const g=$('<div class="ag"><div class="agl"><div class="agt"><span>213 לקוחות, 641 חשבוניות</span></div><div class="agb" role="group" aria-label="גיל החוב"></div></div><div class="agc"></div><div class="agk" aria-live="polite"></div></div>');el.append(g);const q=s=>g.querySelector(s);q('.agt').prepend($(`<b>${n(1284600)}</b>`));
+ const draw=()=>{q('.agb').innerHTML=AG.map(a=>`<button type="button" data-d="${a[2]}" aria-pressed="${a[2]===d}"><span>${a[0]}</span><i><u style="width:${a[1]/9664}%;background:${a[3]}"></u></i><b>${n(a[1])}</b></button>`).join('');
+  const L=AC.map((x,i)=>[x,i]).filter(([x])=>d?x[1]>=d:x[1]<30);if(!L.some(([,i])=>i===c))c=L[0][1];
+  q('.agc').innerHTML=L.map(([x,i])=>`<button type="button" data-c="${i}" aria-pressed="${i===c}"><b>${x[0]}</b><span>${x[1]} ימים</span><b>${n(x[2])}</b></button>`).join('');
+  const x=AC[c];q('.agk').innerHTML=`<div class="in"><h3>${x[0]}</h3>${x[4]}<div class="sum">${n(x[2])}</div><p>${x[3]}</p><ul class="log">${x[5].map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join('')}</ul></div>`};
+ g.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d!==undefined)d=+b.dataset.d;else c=+b.dataset.c;snd.tick();draw()};draw()};
+
 /* ---------- ירדן ---------- */
-const YD=[['יודעת מי חייב, וכמה.','₪4,680','6 חשבוניות פתוחות',24,15],['יודעת עם מי לדבר.','רונית לוי','אחראית תשלומים',77,15],['מתקשרת ומתאמת תשלום.','שיחה','תשלום עד חמישי',17,50],['שולחת פרטים בוואטסאפ ובמייל.','וואטסאפ ומייל','פרטי תשלום יצאו',83,50],['ורואה כשהכסף נכנס לבנק.','₪4,680 נכנסו','החוב נסגר',50,86]];
+const YD=[['יודעת מי חייב, וכמה.','₪4,680','6 חשבוניות פתוחות',24,15],['מוצאת את איש הקשר הנכון.','רונית לוי','אחראית תשלומים',77,15],['מתקשרת ומתאמת תשלום.','שיחה','תשלום עד חמישי',17,50],['שולחת חשבוניות והרשאה לחיוב.','וואטסאפ ומייל','פרטי תשלום יצאו',83,50],['מזהה את הכסף, וסוגרת את החוב.','₪4,680 נכנסו','החוב נסגר',50,86]];
 W.yarden=el=>{const g=$(`<div class="yar"><div class="yd"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${YD.map(d=>`<path pathLength="1" vector-effect="non-scaling-stroke" d="M50 50L${d[3]} ${d[4]}"/>`).join('')}</svg><div class="orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>${YD.map(d=>`<div class="yn" style="left:${d[3]}%;top:${d[4]}%"><b>${d[1]}</b>${d[2]}</div>`).join('')}</div><div class="yl">${YD.map(d=>`<button type="button">${d[0]}</button>`).join('')}</div></div>`);el.append(g);
  const L=[...g.querySelectorAll('.yl button')],N=[...g.querySelectorAll('.yn')],P=[...g.querySelectorAll('path')];let tk=0;
  const show=(i,upto)=>{L.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('wait',k>upto)});N.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('wait',k>upto)});P.forEach((p,k)=>p.classList.toggle('wait',k>upto))};
@@ -114,7 +124,7 @@ W.call=el=>{const J={"lines": [["agent", 0.15, 1.92, "שלום, מדברת יר�
  bt.onclick=()=>{if(au.paused){au.currentTime=0;cur=-1;au.play();bt.textContent='עצירה';loop()}else{au.pause();bt.textContent='להשמיע שוב';paint()}};au.onended=()=>{bt.textContent='להשמיע שוב';paint()};cap.innerHTML='<span><small>רונית</small><br>אני אעביר את זה עד יום חמישי.</span>';new ResizeObserver(paint).observe(cv);el.stop=()=>au.pause()};
 
 /* ---------- הפקעת ---------- */
-const CH=[['חשבונית 20415','יצאה'],['דנה דיברה איתם','נרשם'],['וואטסאפ מרונית','נענה'],['י. כהן העביר','שויך'],['₪4,680','נסגר']];
+const CH=[['חשבונית 20415','יצאה'],['הבטיחו לשלם','נבדק'],['וואטסאפ מרונית','נענה'],['י. כהן העביר','שויך'],['₪4,680','נסגר']];
 W.tangle=el=>{const r=$(`<div class="tangle"><canvas></canvas>${CH.map(c=>`<div class="chip">${c[0]}<em>${c[1]}</em></div>`).join('')}</div>`);el.append(r);const cv=r.querySelector('canvas'),chips=[...r.querySelectorAll('.chip')],em=chips.map(c=>c.querySelector('em'));let p=0,w=0,h=0,wob=0,last=0;
  const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mx=(a,b,t)=>a+(b-a)*t,es=x=>1-(1-cl(x))**3;
  const paint=()=>{if(!w)return;const d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)){cv.width=w*d;cv.height=h*d}const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);const V=w<720,sx=w/1920,sy=h/1080;x.beginPath();
