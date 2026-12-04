@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paid, המצגת</title><meta name="robots" content="noindex"><link rel="icon" href="../logo.svg"><link rel="stylesheet" href="../kit.css?v=8">
+<title>Paid, המצגת</title><meta name="robots" content="noindex"><link rel="icon" href="../logo.svg"><link rel="stylesheet" href="../kit.css?v=9">
 <style>
 html,body{margin:0;height:100%;overflow:hidden}body{position:fixed;inset:0}body{font:400 24px/1.45 var(--f);color:var(--ink);background:#FDF9FA;transition:background .35s}
 #st{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:clip}
@@ -66,7 +66,7 @@ html,body{margin:0;height:100%;overflow:hidden}body{position:fixed;inset:0}body{
 כשהסמנכ״לית שואלת ״על סמך מה״, עוברים לשקופית הבאה ומשמיעים.</aside></section>
 
 <section class="s white" data-t="ירדן מסבירה את Paid"><div class="hy">Paid <span class="lock">מאת <img src="../logo.svg" alt=""><b>MeetingScheduled</b></span></div><div data-w="yarden" style="font-size:23px"></div>
-<aside>השקופית מסבירה את כל המערכת. החלקים נדלקים לבד, אחד אחרי השני. אפשר ללחוץ על משפט כדי לחזור אליו.
+<aside>השקופית מסבירה את כל המערכת. החלקים נדלקים לבד, אחד אחרי השני. ללחוץ על ״לשמוע את ירדן״ כדי שהיא תציג את עצמה, 12 שניות. לוודא ששיתוף הצליל פתוח בזום.
 החובות מגיעים מפריוריטי או ממערכת אחרת. ירדן מוודאת מי איש הקשר, מתקשרת, שולחת את הפרטים, ומזהה את הכסף כשהוא נכנס לבנק.
 לשאול: מי עושה אצלכם כל אחד מהחלקים האלה?</aside></section>
 
@@ -114,7 +114,7 @@ html,body{margin:0;height:100%;overflow:hidden}body{position:fixed;inset:0}body{
 </div>
 <div id="nav"><div><button id="pv" aria-label="הקודם">→</button><button id="nx" aria-label="הבא">←</button></div><button id="ct"></button><div><button id="bs">מסך דובר</button><button id="be">עריכה</button><button id="bf">מסך מלא</button></div></div>
 <div id="toc"><ol></ol></div><div id="sp"></div>
-<script src="../kit.js?v=8"></script>
+<script src="../kit.js?v=9"></script>
 <script>
 const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.s')],BG={night:'#FDF9FA',deep:'#7A2A42',white:'#fff',mist:'#FBF1F3',amber:'#FAEAF0',grn:'#B44861'},bc=new BroadcastChannel('gvia-deck'),sp=location.hash==='#speaker';let i=0,f=0,t0=Date.now();
 const mx=s=>Math.max(0,...[...s.querySelectorAll('[data-f]')].map(e=>+e.dataset.f));
@@ -124,7 +124,7 @@ const ED=[...document.querySelectorAll('.s h1,.s h2,.s .q,.s .open li,.s .col di
 try{const m=JSON.parse(localStorage.gviaDeck2||'{}');if(!localStorage.gviaDeck2&&localStorage.gviaDeck){const d=JSON.parse(localStorage.gviaDeck);const O=V1.filter(x=>1);for(const k in d)if(O[k]!==undefined&&d[k]!==O[k]){const at=OR[+k];if(at!==undefined)m[at]=d[k]}localStorage.gviaDeck2=JSON.stringify(m)}ED.forEach((e,k)=>{if(m[OR[k]])e.innerHTML=m[OR[k]]})}catch(e){}
 const draw=(snd)=>{S.forEach((s,k)=>s.classList.toggle('on',k===i));const s=S[i];s.querySelectorAll('[data-f]').forEach(e=>e.classList.toggle('show',+e.dataset.f<=f));let b=BG[s.classList[1]];
  if(s.classList.contains('tg')){const t=s.querySelector('[data-w]');s.querySelector('.ta').style.visibility=f?'hidden':'';s.style.color=f?'#1C1C1E':'#FDF9FA';if(!f)b='#1C1C1E';if(f){b='#fff';snd?t.play():t.set(1)}else t.set(0)}
- document.body.style.background=b;$('#nav').style.color=b==='#1C1C1E'||b==='#7A2A42'||b==='#B44861'?'#fff':'#1C1C1E';$('#ct').textContent=`${i+1} / ${S.length}`;if(!snd)s.querySelectorAll('[data-w]').forEach(e=>e.enter&&e.enter());if(!snd)document.querySelectorAll('[data-w=call]').forEach(e=>e.stop&&e.stop());history.replaceState(0,'','#'+(i+1));bc.postMessage({i,f,t0})};
+ document.body.style.background=b;$('#nav').style.color=b==='#1C1C1E'||b==='#7A2A42'||b==='#B44861'?'#fff':'#1C1C1E';$('#ct').textContent=`${i+1} / ${S.length}`;if(!snd)s.querySelectorAll('[data-w]').forEach(e=>e.enter&&e.enter());if(!snd)document.querySelectorAll('[data-w]').forEach(e=>e.stop&&e.stop());history.replaceState(0,'','#'+(i+1));bc.postMessage({i,f,t0})};
 const go=(d)=>{if(d>0){if(f<mx(S[i])){f++;S[i].querySelector(`[data-f="${f}"].hit`)?K.snd.no():K.snd.tick();return draw(1)}if(i<S.length-1){i++;f=0}else return}else{if(f>0){f--;return draw(1)}if(i>0){i--;f=mx(S[i])}}draw()};
 const fit=()=>{const k=Math.min(innerWidth/1600,innerHeight/900);$('#st').style.transform=`scale(${k}) translate(-50%,-50%)`};
 const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
