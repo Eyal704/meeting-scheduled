@@ -11,6 +11,9 @@
 @keyframes up{from{transform:translateY(.9em);opacity:0}}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.04)}}
 .in{animation:up .45s cubic-bezier(.16,1,.3,1)}.pp{animation:pop .4s cubic-bezier(.2,1,.4,1)}
 
+/* הסכום שרץ */
+.money{display:block;direction:ltr;text-align:right;font-size:15.6cqw;line-height:1.05;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#FFCB6B;white-space:nowrap}
+
 /* מה רונית ענתה */
 .opts{display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:1.4em}
 .opts button{border:2px solid var(--ink);background:#fff;border-radius:.8em;padding:.6em 1.05em;font-weight:700;transition:.15s}
