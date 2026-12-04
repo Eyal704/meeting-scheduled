@@ -2,8 +2,8 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paid מאת MeetingScheduled</title><meta name="robots" content="noindex">
 <meta name="description" content="כמה חייבים לכם עכשיו? מערכת גבייה שפונה לכולם ויודעת מי שילם.">
-<meta property="og:title" content="Paid מאת MeetingScheduled"><meta property="og:description" content="כמה חייבים לכם עכשיו? מערכת גבייה שפונה לכולם ויודעת מי שילם."><meta property="og:image" content="https://www.meeting-scheduled.com/collections/og.jpg?v=5"><meta property="og:type" content="video.other">
-<link rel="icon" href="logo.svg"><link rel="preload" href="gsans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="kit.css?v=5">
+<meta property="og:title" content="Paid מאת MeetingScheduled"><meta property="og:description" content="כמה חייבים לכם עכשיו? מערכת גבייה שפונה לכולם ויודעת מי שילם."><meta property="og:image" content="https://www.meeting-scheduled.com/collections/og.jpg?v=6"><meta property="og:type" content="video.other">
+<link rel="icon" href="logo.svg"><link rel="preload" href="gsans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="kit.css?v=6">
 <style>
 html{scroll-behavior:smooth}body{margin:0;background:var(--mist);color:var(--ink);font:400 17px/1.5 var(--f);overflow-x:clip}
 .wrap{padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right));max-width:1280px;margin-inline:auto}
@@ -28,13 +28,15 @@ footer{background:var(--green);color:var(--paper);padding-bottom:28px;font-size:
 </style></head><body>
 <header class="hero"><div class="wrap"><div class="hd"><a href="https://www.meeting-scheduled.com/he/"><img src="logo.svg" alt=""><span>Paid <small>מאת MeetingScheduled</small></span></a><nav><button type="button" id="mute">צליל פועל</button><a href="present/">למצגת</a></nav></div>
 <h1>כמה חייבים לכם עכשיו?</h1><div data-w="money"></div>
-<div class="vid" id="film"><video id="v" playsinline preload="none" poster="poster.jpg?v=5" src="film.mp4?v=5"></video><button class="go" id="go" type="button" aria-label="להפעיל את הסרט"><i></i><span>לצפות בסרט, 1:14</span></button></div></div></header>
+<div class="vid" id="film"><video id="v" playsinline preload="none" poster="poster.jpg?v=6" src="film.mp4?v=6"></video><button class="go" id="go" type="button" aria-label="להפעיל את הסרט"><i></i><span>לצפות בסרט, 1:18</span></button></div></div></header>
 
 <section class="knot" id="knot"><div class="pin"><div data-w="tangle" style="position:absolute;inset:0"></div><h2 class="a">כל פרט אצל<br>מישהו אחר.</h2><h2 class="b h">עם <span style="color:var(--green)">Paid</span>, קו אחד.</h2></div></section>
 
 <section id="sim"><div class="wrap"><h2>מה רונית תענה?</h2><p class="sub">הסוכנת התקשרה לגבי ₪4,680. בחרו תשובה.</p><div data-w="sim"></div></div></section>
 
 <section class="green"><div class="wrap"><h2>ככה זה נשמע.</h2><div data-w="call"></div></div></section>
+
+<section id="pay"><div class="wrap"><h2>איך נוח לכם לשלם?</h2><p class="sub">זה מה שרונית מקבלת בסוף השיחה. בחרו במקומה.</p><div data-w="pay"></div></div></section>
 
 <section class="amb"><div class="wrap"><h2>אתם קובעים מתי חוזרים.</h2><div data-w="policy"></div></div></section>
 
@@ -49,7 +51,7 @@ footer{background:var(--green);color:var(--paper);padding-bottom:28px;font-size:
 
 <section class="end"><div class="wrap"><h2>נעשה את זה על<br>הלקוחות שלכם?</h2><a class="btn" href="https://cal.com/meeting-scheduled/45-min-meeting">לקבוע שיחה</a><p>או בטלפון: <a href="tel:+972538276288"><span class="n">053-827-6288</span></a></p></div></section>
 <footer><div class="wrap">השמות והסכומים להמחשה.</div></footer>
-<script src="kit.js?v=5"></script>
+<script src="kit.js?v=6"></script>
 <script>
 const $=s=>document.querySelector(s),v=$('#v'),go=$('#go');
 go.onclick=()=>{v.currentTime=0;v.controls=true;v.play();go.hidden=true;go.style.display='none'};v.onended=()=>{v.controls=false;go.style.display='';go.querySelector('span').textContent='לצפות שוב'};

@@ -31,6 +31,9 @@
 .calls{display:grid;gap:.5em;margin-top:auto}.calls div{background:#ffffff1c;border-radius:.8em;padding:.5em .9em;position:relative;transition:.3s}.calls .x{opacity:.5}.calls .x:after{content:"";position:absolute;inset-inline:.6em;top:50%;height:.2em;border-radius:9em;background:var(--redlit);transform:rotate(-2.5deg);animation:strike .35s}.calls .on{background:var(--lime);color:var(--deep);font-weight:700}
 @keyframes strike{from{inset-inline-end:100%}}
 
+/* איך נוח לכם לשלם */
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.4em;align-items:stretch}.po{display:grid;gap:.8em}.po button{display:flex;gap:1.1em;align-items:center;text-align:start;background:#fff;border:2px solid var(--line);border-radius:1.4em;padding:1.1em 1.3em;transition:.2s}.po button:hover{border-color:var(--green)}.po svg{width:3.4em;height:3.4em;flex:none;padding:.75em;border-radius:1em;background:var(--mist);fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.po b{display:block;font-size:1.4em;line-height:1.2;letter-spacing:-.015em}.po button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--paper)}.po [aria-pressed=true] svg{background:#ffffff2e;stroke:#fff}.pay .file h3{font-size:2.3em;letter-spacing:-.025em;margin-bottom:.55em}.pay .file li{grid-template-columns:4em 1fr;font-size:1.08em}
+
 /* מתי חוזרים */
 .pol{display:grid;grid-template-columns:minmax(0,21em) minmax(0,1fr);gap:1.6em;align-items:start}
 .ctl{display:grid;gap:1.3em}.ctl label{display:grid;gap:.35em;font-weight:700}.ctl output{font-size:1.9em;line-height:1.1}
@@ -61,7 +64,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:1.8em;margin:0}
 /* הפקעת */
 .tangle{position:relative;width:100%;height:100%}.tangle canvas{position:absolute;inset:0;width:100%;height:100%}.chip{font-size:clamp(1em,1.5vw,1.45em);position:absolute;left:0;top:0;background:#fff;color:var(--ink);font-weight:700;border-radius:.7em;padding:.5em .9em;white-space:nowrap;box-shadow:0 .6em 2em #0005;will-change:transform}.chip em{display:block;font-style:normal;font-weight:400;font-size:.85em;color:var(--greenink);overflow:hidden}
 @container (max-width:62em){.sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.next{grid-column:1/-1}.split{grid-template-columns:1fr}.pol,.calc{grid-template-columns:1fr}}
-@container (max-width:44em){.sim,.bank{grid-template-columns:minmax(0,1fr)}.phone{min-height:21em}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}.tiles button{padding:.7em .75em}.tiles b{font-size:1.5em}.row{grid-template-columns:1fr auto;row-gap:.2em}.row small{grid-column:1/-1}.inv{grid-template-columns:1fr 1fr}.big b{font-size:3.2em}.call .cap{font-size:1.7em}}
+@container (max-width:44em){.sim,.bank,.pay{grid-template-columns:minmax(0,1fr)}.phone{min-height:21em}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}.tiles button{padding:.7em .75em}.tiles b{font-size:1.5em}.row{grid-template-columns:1fr auto;row-gap:.2em}.row small{grid-column:1/-1}.inv{grid-template-columns:1fr 1fr}.big b{font-size:3.2em}.call .cap{font-size:1.7em}}
 .w{container-type:inline-size}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
