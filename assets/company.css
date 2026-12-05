@@ -79,7 +79,8 @@ h3 { font-size: 1.38rem; font-weight: 600; letter-spacing: -.015em; }
 .domain:nth-child(3) .domain-icon { background: var(--rose-tint); color: var(--rose); }
 .domain p { margin: .8rem 0 1.5rem; }
 .domain a { margin-top: auto; align-self: start; font-size: .92rem; }
-.domain a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.domain .product-link { position: relative; z-index: 1; font: inherit; color: var(--green); }
+.domain > a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
 .domain-preview { margin-block: auto 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fafbf9; font-size: .8rem; line-height: 1.4; }
 .domain-preview + a { margin-top: 0; }
 .preview-input { display: grid; align-content: center; gap: .35rem; min-height: 4.25rem; padding: .65rem .8rem; color: var(--muted); }
