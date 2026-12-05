@@ -146,3 +146,9 @@ details.tool:first-of-type { margin-top: 26px; border-top: 1px solid var(--rule)
   .thread-graphic { height: 236px; }
   .yd .yn { max-width: 33%; white-space: normal; }
 }
+
+.service-ticket { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.3fr); gap: 18px 34px; padding: 22px; background: white; border: 1px solid var(--rule); border-inline-start: 4px solid #aa3142; border-radius: 12px; }
+.service-ticket h3 { margin: 8px 0 2px; font-size: 23px; }
+.service-ticket p { margin: 0 0 7px; color: var(--muted); }
+.overdue { display: inline-block; color: #872632; background: #ffe4e4; border-radius: 14px; padding: 2px 10px; font-weight: 700; font-size: 14px; }
+@media (max-width:730px) { .service-ticket { grid-template-columns: minmax(0,1fr); } }

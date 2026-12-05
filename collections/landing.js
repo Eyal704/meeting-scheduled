@@ -94,6 +94,10 @@
     const link = event.target.closest('a[href^="#"]');
     if (link && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       openLinkedTool(link.hash);
+      if (link.dataset.agingDays) {
+        const bucket = document.querySelector('#aging [data-d="' + link.dataset.agingDays + '"]');
+        bucket?.click();
+      }
     }
   });
   window.addEventListener('hashchange', () => openLinkedTool(location.hash));
