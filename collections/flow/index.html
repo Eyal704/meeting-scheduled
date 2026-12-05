@@ -576,6 +576,11 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
         <div class="agent"><span class="dot"></span><div><b id="agT">ירדן פעילה</b><div class="sim" id="agS" style="margin:0">מתקשרת לפי הכללים שקבעתם, בימים א׳–ה׳ בין 09:00 ל-17:00.</div></div></div>
         <div class="vt" id="viewTabs"><button data-v="over" class="on">תמונה כללית</button><button data-v="list">לקוחות</button></div>
       </div>
+      <div class="allrow">
+        <div class="allrow-h"><b>שבע שיחות של ירדן, ברצף</b><span class="sim" style="margin:0">7 שיחות · 3:15 · לוחצים על שם כדי לקפוץ לשיחה</span></div>
+        <audio id="allAu" controls preload="none" src="calls/all.mp3?v=1"></audio>
+        <div class="chaps" id="chaps"></div>
+      </div>
       <div class="crumbs" id="crumbs"></div>
       <div id="viewOver" class="vw">
         <div class="ov-grid">
@@ -604,6 +609,12 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
           <div class="pane2" id="custPane"></div>
         </div>
       </div>
+    </div>
+    <div class="card more">
+      <b>השיחות של ירדן, אחת אחת</b>
+      <div class="sim" style="margin:2px 0 10px">שיחות אמיתיות של ירדן. קולות הלקוחות סינתטיים, לצורך ההדגמה. לוחצים על שיחה כדי לשמוע ולקרוא את התמלול.</div>
+      <div class="more-row" id="callList"></div>
+      <div class="tr" id="trBox2"></div>
     </div>
   </section>
 
@@ -671,16 +682,18 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 
   <section id="start">
     <div class="sec-h"><span class="sec-n">8</span><h2>איך מתחילים</h2></div>
-    <p class="sec-p">מתחילים קטן, עם קבוצת לקוחות אחת, ומרחיבים רק כשרואים תוצאות.</p>
-    <div class="steps4">
-      <div class="card"><h3>חשבונית אחת שלכם</h3><p>בשיחה של 45 דקות עוברים על חשבונית אחת מהתהליך שלכם, מהרגע שהיא יוצאת ועד התנועה בבנק.</p></div>
-      <div class="card"><h3>מסכמים בכתב</h3><p>איזו קבוצת לקוחות, איזה נוסח לשיחה, ומי מאשר מה: כספים, מערכות מידע ואבטחת מידע.</p></div>
-      <div class="card"><h3>חיבור לקריאה בלבד</h3><p>פריוריטי והבנק, בלי כתיבה חזרה. ירדן מתחילה לחייג לקבוצה אחת, בשעות שקבעתם, ומנהלת הגבייה רואה כל שיחה.</p></div>
-      <div class="card"><h3>מודדים ומחליטים</h3><p>כמה כסף נכנס, כמה זמן עבר מהמועד ועד התשלום, וכמה שיחות ובדיקות נחסכו לצוות. ואז מחליטים אם להרחיב.</p></div>
+    <p class="sec-p">מה אנחנו צריכים מכם כדי להפעיל את <bdi>Paid</bdi>. ליד כל שורה כתוב מי אצלכם אחראי עליה.</p>
+    <div class="faq">
+      <div class="card"><div class="who">מערכות מידע</div><h3>חיבור לפריוריטי או ל-ERP שלכם</h3><p>משתמש ייעודי עם הרשאת קריאה לחשבוניות הפתוחות, לכרטסת ולאנשי הקשר. כתיבה חזרה רק אחרי שתאשרו.</p></div>
+      <div class="card"><div class="who">כספים</div><h3>גישה לתנועות בבנק</h3><p>הרשאת צפייה בחשבון שאליו הלקוחות משלמים. עד שהיא מאושרת, אפשר להתחיל מקובץ תנועות יומי.</p></div>
+      <div class="card"><div class="who">מערכות מידע</div><h3>מספר לשיחות</h3><p>המספר שממנו ירדן מתקשרת, כדי שהלקוחות יכירו אותו ויוכלו לחזור אליו.</p></div>
+      <div class="card"><div class="who">מנהלת הגבייה</div><h3>הכללים</h3><p>מאיזה גיל ומאיזה סכום חוב מתקשרים, באילו שעות, כמה ניסיונות, ואילו לקוחות לא מקבלים שיחה.</p></div>
+      <div class="card"><div class="who">מנהלת הגבייה</div><h3>הנוסח</h3><p>מה ירדן אומרת בשיחה, ונוסחי המייל והוואטסאפ. אתם מאשרים לפני השיחה הראשונה.</p></div>
+      <div class="card"><div class="who">כספים</div><h3>מי מטפל במה</h3><p>מי במשרד עונה על שאלות ומחלוקות, ומי בהנהלת החשבונות משייך תשלומים חלקיים.</p></div>
     </div>
-    <p class="startnote">וואטסאפ עסקי דורש מספר של הארגון ואישור של Meta לנוסחי ההודעות. אפשר להתחיל במייל בלבד ולהוסיף וואטסאפ אחר כך.</p>
+    <p class="startnote">מתחילים בקבוצת לקוחות אחת. אחריה מודדים כמה כסף נכנס, כמה זמן עבר מהמועד ועד התשלום, וכמה שיחות ובדיקות נחסכו לצוות. וואטסאפ עסקי דורש מספר של הארגון ואישור של Meta לנוסחים, ואפשר להוסיף אותו אחר כך.</p>
     <div class="card book">
-      <div><h3>איך זה יעבוד אצלכם?</h3><p>נעבור יחד על תהליך הגבייה שלכם ונראה אילו פניות ובדיקות אפשר לחסוך לצוות.</p></div>
+      <div><h3>מתחילים?</h3><p>נקבע שיחה עם מערכות המידע והכספים ונעבור על הרשימה הזאת.</p></div>
       <a class="btn" href="https://cal.com/meeting-scheduled/45-min-meeting">לקביעת שיחה עם אייל ←</a>
     </div>
     <div class="presenter" id="presenter">
@@ -690,9 +703,9 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
         <li><b>הפתיח:</b> ״למי ברשימה הזאת באמת צריך לחזור היום?״. לשאול איך זה אצלם: כמה לקוחות, ומי עושה את הבדיקות בבנק.</li>
         <li><b>חלק 1:</b> ״כבר שילמתי״, אחר כך ״איש הקשר התחלף״, ובסוף ״יעביר עד חמישי״ עד שהכסף נכנס והחוב נסגר.</li>
         <li><b>חלק 2:</b> הכרטיס במרכז. לעבור על הפס התחתון, מהחשבונית ועד שהחוב נסגר.</li>
-        <li><b>חלק 4:</b> הגיול, ואז ללחוץ על ״נכנס לבנק היום״ ולהראות את התשלום החלקי של אלה לוגיסטיקה. בכרטיס של ברוש הפצה יש את השיחה מהסרט.</li>
+        <li><b>חלק 4:</b> הגיול, ואז ללחוץ על ״נכנס לבנק היום״ ולהראות את התשלום החלקי של אלה לוגיסטיקה. בכרטיס של ברוש הפצה יש את השיחה מהסרט, ומתחת שבע שיחות של ירדן, אחת אחת או ברצף.</li>
         <li><b>חלק 7:</b> לשאול מי אצלם יאשר: כספים, מערכות מידע, אבטחת מידע.</li>
-        <li><b>לסגור על חלק 8:</b> קבוצה אחת, קריאה בלבד, ותאריך לשיחה הבאה.</li>
+        <li><b>לסגור על חלק 8:</b> לעבור על הרשימה, לקבוע מי אצלם אחראי על כל שורה, ולתאם שיחה עם מערכות המידע.</li>
       </ol>
       <div class="warn">סגירה אוטומטית בפריוריטי, החיבור לבנק ועדכון איש הקשר בחזרה לפריוריטי: להציג כחלק מהפיילוט.</div>
     </div>
@@ -832,6 +845,26 @@ drawAll();
  card.addEventListener('pointerdown',()=>{stopped=true;clip(false)});card.addEventListener('play',()=>{stopped=true;clip(false)},true);
  new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.4}).observe(card);
  setInterval(()=>{if(hover||stopped||!seen||document.hidden)return;if(view==='over'){ha=a.offsetHeight;view='list';clip(true)}else{view='over';clip(false)}drawAll()},EVERY)})();
+
+/* 4b · seven real calls: one by one, and all in a row */
+const CALLS=[
+ {n:'רונית',what:'הבטיחה לשלם עד חמישי',dur:'0:36',at:0,tr:[['cu','הלו'],['ag','שלום. אני מדברת עם רונית?'],['cu','כן'],['ag','את מטפלת בתשלומים?'],['cu','כן, נכון'],['ag','יש אצלנו עשר חשבוניות פתוחות, בסך הכול ₪7,425. הן הגיעו אלייך?'],['cu','כן, קיבלתי את זה, אבל חיכיתי שעוד כמה דיירים ישלמו.'],['ag','הבנתי. ומתי בערך תוכלי להעביר את התשלום?'],['cu','אני אעביר את זה עד יום חמישי.'],['ag','מעולה, אז עד יום חמישי. רשמתי. אגב, אנחנו ממליצים לעשות הוראת קבע. אפשר לשלוח לך פרטים?'],['cu','לא, תודה, זה בסדר.'],['ag','סבבה, יום טוב.']]},
+ {n:'מיכל',what:'ביקשה פרטים להוראת קבע',dur:'0:33',at:37.45,tr:[['cu','הלו'],['ag','שלום, מדברת ירדן. אני מדברת עם מיכל?'],['cu','כן'],['ag','את מטפלת בתשלומים?'],['cu','כן, נכון'],['ag','יש אצלנו שתי חשבוניות פתוחות, בסך הכול ₪1,290. הן הגיעו אלייך?'],['cu','אני כל חודש שוכחת, זו הבעיה'],['ag','קורה. אנחנו ממליצים לעשות הוראת קבע. אפשר לשלוח לך פרטים?'],['cu','כן, תשלחו לי פרטים. ואת התשלום אני אעביר היום.'],['ag','מעולה. אז את התשלום את מעבירה היום, ונשלח לך פרטים להוראת קבע בוואטסאפ. יום טוב.']]},
+ {n:'דנה',what:'מחלוקת על חשבונית אחת',dur:'0:35',at:71.16,tr:[['cu','הלו'],['ag','שלום. אני מדברת עם דנה?'],['cu','כן, זאת אני'],['ag','את מטפלת בתשלומים?'],['cu','כן'],['ag','יש אצלנו שלוש חשבוניות פתוחות, בסך הכול ₪2,190. הן הגיעו אלייך?'],['cu','את ספטמבר אני לא משלמת, לא הייתה אצלנו קריאה באותו חודש'],['ag','הבנתי. את ספטמבר אני מעבירה לבדיקה במשרד, ויחזרו אלייך. ואת שתי החשבוניות האחרות אפשר להסדיר בינתיים?'],['cu','את השאר אני אעביר עד סוף השבוע.'],['ag','מעולה. אז ספטמבר בבדיקה, ואת השאר את מעבירה עד סוף השבוע. תודה דנה, יום טוב.']]},
+ {n:'שירה',what:'בנהיגה, ביקשה שיחה חוזרת',dur:'0:19',at:107.75,tr:[['cu','הלו'],['ag','שלום. אני מדברת עם שירה?'],['cu','כן, אבל אני בנהיגה'],['ag','אין בעיה, נדבר אחר כך. מתי נוח לך?'],['cu','ביום ראשון, בסביבות אחת עשרה'],['ag','אז ביום ראשון באחת עשרה, בסדר?'],['cu','כן'],['ag','סגור, נדבר ביום ראשון. נסיעה טובה.']]},
+ {n:'יעל',what:'ענתה וניתקה',dur:'0:10',at:127.77,tr:[['cu','הלו'],['ag','שלום, מדברת ירדן. אני מדברת עם יעל?'],['cu','מי זה? אני לא יכולה עכשיו'],['ag','ירדן. מתי נוח שנחזור אלייך?'],['sys','השיחה נותקה על ידי הלקוחה']]},
+ {n:'רונית',what:'״כבר שילמנו״',dur:'0:30',at:139.4,tr:[['cu','הלו'],['ag','שלום. אני מדברת עם רונית?'],['cu','כן, מדברת'],['ag','את מטפלת בתשלומים?'],['cu','כן, אני הגזברית'],['ag','יש אצלנו עשר חשבוניות פתוחות, בסך הכול ₪7,425. הן הגיעו אלייך?'],['cu','אבל כבר שילמנו, העברתי לפני שבועיים'],['ag','אוקיי, תודה שאמרת. אני מעבירה למשרד שיבדקו. אם יש לך אישור העברה, אפשר לשלוח אותו למשרד בוואטסאפ.'],['cu','בסדר'],['ag','תודה רונית, יום טוב.']]},
+ {n:'מיכל',what:'איש הקשר התחלף',dur:'0:24',at:170.77,tr:[['cu','הלו'],['ag','שלום, מדברת ירדן. אני מדברת עם מיכל?'],['cu','כן'],['ag','את מטפלת בתשלומים?'],['cu','לא, אני כבר לא בוועד. עכשיו זה משה.'],['ag','אה, תודה. יש לך במקרה את הטלפון של משה?'],['cu','כן, 052-000-0000'],['ag','תודה רבה, עזרת מאוד. יום טוב.']]}];
+$('#callList').innerHTML=CALLS.map((c,i)=>`<button class="callrow" data-x="${i}"><span class="ci"><b>${c.n} · ${c.what}</b><span class="cd"> · ${c.dur}</span></span><span class="lis">האזנה ותמלול</span></button>`).join('');
+$$('#callList .callrow').forEach(b=>b.onclick=()=>{const c=CALLS[+b.dataset.x],box=$('#trBox2');$$('#callList .callrow').forEach(x=>x.classList.toggle('on',x===b));box.classList.add('open');
+ box.innerHTML=`<div class="realrec"><audio controls preload="none" src="calls/0${+b.dataset.x+1}.mp3?v=1"></audio></div>`+c.tr.map(([w,t])=>w==='sys'?`<div class="sim" style="text-align:center;margin:6px 0">${t}</div>`:`<div class="msg ${w}"><small>${w==='ag'?'ירדן':c.n}</small>${t}</div>`).join('');
+ box.querySelectorAll('.msg').forEach((m,i)=>setTimeout(()=>m.classList.add('show'),150+i*350))});
+(()=>{const au=$('#allAu'),box=$('#chaps');
+ box.innerHTML=CALLS.map((c,i)=>`<button data-ch="${i}">${c.n} · ${c.what}</button>`).join('');
+ const go=t=>{const s=()=>{au.currentTime=t;au.play()};if(au.readyState>=1)s();else{au.preload='metadata';au.addEventListener('loadedmetadata',s,{once:true});au.load()}};
+ box.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();go(CALLS[+b.dataset.ch].at)});
+ au.addEventListener('timeupdate',()=>{let k=0;CALLS.forEach((c,i)=>{if(au.currentTime>=c.at-.2)k=i});box.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k&&au.currentTime>0))})})();
+document.addEventListener('play',e=>$$('audio').forEach(x=>{if(x!==e.target)x.pause()}),true);
 
 /* 5 · email alerts */
 const TONE={act:['#B44861','#fbf0f3','לטיפול'],urgent:['#c2413b','#fbeceb','דחוף'],info:['#3f5fa8','#ebf0fa','לידיעה']};
