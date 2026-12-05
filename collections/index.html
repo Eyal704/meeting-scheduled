@@ -1,66 +1,87 @@
 <!doctype html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Paid מאת MeetingScheduled</title><meta name="robots" content="noindex">
-<meta name="description" content="כמה חייבים לכם עכשיו? מערכת גבייה שפונה לכולם ויודעת מי שילם.">
-<meta property="og:title" content="Paid מאת MeetingScheduled"><meta property="og:description" content="כמה חייבים לכם עכשיו? מערכת גבייה שפונה לכולם ויודעת מי שילם."><meta property="og:image" content="https://www.meeting-scheduled.com/collections/og.jpg?v=12"><meta property="og:type" content="video.other">
-<link rel="icon" href="logo.svg"><link rel="preload" href="gsans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="kit.css?v=12">
-<style>
-html{scroll-behavior:smooth}body{margin:0;background:var(--mist);color:var(--ink);font:400 17px/1.5 var(--f);overflow-x:clip}
-.wrap{padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right));max-width:1280px;margin-inline:auto}
-h1,h2{margin:0;letter-spacing:-.03em;line-height:1;text-wrap:balance}h1{font-size:clamp(2.2rem,6.4vw,5.2rem)}h2{font-size:clamp(2.5rem,6vw,5rem)}
-.hero{background:var(--paper);color:var(--ink);padding-block:26px 0}.hero:after{content:"";display:block;height:90px;background:linear-gradient(#0000 0 50%,var(--mist) 50%)}
-.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(28px,5vw,64px)}.hd a,.hd button{color:var(--ink);background:none;border:0;font:700 1em var(--f);text-decoration:none;display:flex;gap:.5em;align-items:center;cursor:pointer;padding:.5em 0}.hd img{width:34px}.hd span{font-size:1.35em;letter-spacing:-.02em}.hd small{font-size:.66em;font-weight:400;letter-spacing:0}.hd nav{display:flex;gap:1.5em}
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex"><meta name="theme-color" content="#fcf8f6">
+  <title>Paid | החשבונית נשלחה. מה עם הכסף?</title>
+  <meta name="description" content="עם Paid יודעים מה שולם, מה עדיין פתוח ולמי צריך לחזור היום. צפו בשיחה של ירדן, בדקו התאמה לבנק וראו איך מתחילים פיילוט בסביבת הכספים שלכם.">
+  <meta property="og:title" content="החשבונית נשלחה. מה עם הכסף? | Paid">
+  <meta property="og:description" content="מהשיחה עם רונית ועד לשש חשבוניות ששולמו. סרט והדגמה של Paid לצוותי גבייה וכספים.">
+  <meta property="og:image" content="https://www.meeting-scheduled.com/collections/paid-cover.jpg?v=13"><meta property="og:type" content="website">
+  <link rel="icon" href="logo.svg"><link rel="preload" href="gsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="kit.css?v=12"><link rel="stylesheet" href="landing.css?v=13">
+</head>
+<body>
+<a class="skip" href="#film">דילוג לסרט</a>
+<header class="wrap mast">
+  <a class="brand" href="https://www.meeting-scheduled.com/he/" aria-label="Paid מאת MeetingScheduled"><img src="logo.svg" alt="" width="34" height="34"><b dir="ltr">Paid</b><span>מאת <bdi>MeetingScheduled</bdi></span></a>
+  <nav aria-label="ניווט ראשי"><a href="#demo">התנסות</a><a href="#enterprise">לפני חיבור</a><a href="present/">מצגת</a><a class="nav-cta" href="#pilot">פיילוט</a></nav>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="title">
+  <div class="hero-copy"><h1 id="title">למי באמת צריך<br><em>לחזור היום?</em></h1>
+    <p>ירדן, סוכנת הגבייה הקולית של <bdi>Paid</bdi>, מתקשרת ללקוחות ושולחת את החשבוניות. הצוות שלכם רואה מי הבטיח לשלם, מה נכנס לבנק ואיזה לקוח מחכה לטיפול.</p>
+    <div class="actions"><a class="action" href="#demo">לפתיחת התיק של רונית <span aria-hidden="true">←</span></a><a class="under" href="#enterprise">איך זה יעבוד אצלנו?</a></div>
+  </div>
+  <div class="cinema" id="film">
+    <div class="screen" id="screen">
+      <video id="v" controls playsinline preload="metadata" poster="paid-cover.jpg?v=13" aria-label="החשבונית נשלחה. מה עם הכסף? סרט ההדגמה של Paid">
+        <source src="film.mp4?v=12" type="video/mp4"><track kind="captions" label="עברית" srclang="he" src="film-he.vtt?v=13">
+      </video>
+      <button id="go" type="button" class="play" hidden aria-label="ניגון סרט ההדגמה עם שמע"><i aria-hidden="true">▶</i> <span>לצפייה בסרט</span> <bdi>1:33</bdi></button>
+    </div>
+    <div class="chapters" aria-label="מעבר ישיר לרגעים בסרט"><span>דילוג בסרט</span><button type="button" data-time="36"><bdi>0:36</bdi> גיול החובות</button><button type="button" data-time="58"><bdi>0:58</bdi> השיחה</button><button type="button" data-time="75"><bdi>1:15</bdi> הכסף בבנק</button></div>
+  </div>
+</section>
+<section class="story-band" id="knot"><div class="wrap story">
+  <div><p class="eyebrow">במחלקת הגבייה</p><h2>החשבונית הגיעה למאיה. <br>מאיה כבר עזבה.</h2>
+  <p>הנהלת החשבונות שולחת חשבונית לכתובת שבפריוריטי. עובר מועד התשלום, נשלחת תזכורת, ורק בשיחת הטלפון מתברר שמאיה עזבה לפני שלושה חודשים. היום רונית אחראית לתשלומים. אצלכם החשבונית כבר שבוע באיחור. רונית רואה אותה לראשונה.</p></div>
+  <div class="customer-voice"><blockquote>״אבל שילמתי בחמישי. אפילו שלחתי לדנה צילום של ההעברה. אתם צריכים שאשלח שוב?״</blockquote>
+    <p>ביום ראשון דנה בחופש. מי שמחליפה אותה צריכה למצוא את הצילום ולבדוק בבנק אילו חשבוניות שולמו. בתיק אחד זה בירור. כשמטפלים במאות, באלפים או בעשרות אלפי לקוחות, צריך לדעת בכל בוקר אילו תיקים באמת מחכים לצוות.</p></div>
+</div><div class="wrap"><div class="thread-graphic" data-w="tangle" aria-hidden="true"></div></div></section>
 
-.vid{position:relative;margin-top:clamp(26px,4vw,52px);margin-bottom:-90px;border-radius:clamp(14px,2vw,28px);overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 34px 90px #6e233933;z-index:1}
-.vid video{width:100%;height:100%;display:block}.vid .go{position:absolute;inset:0;border:0;width:100%;cursor:pointer;background:linear-gradient(0deg,#0008,#0000 55%);display:flex;align-items:flex-end;padding:clamp(16px,3vw,40px);color:#fff;font:700 clamp(1.1rem,2.4vw,1.9rem) var(--f);gap:.7em}
-.vid .go i{width:2.5em;height:2.5em;border-radius:9em;background:var(--green);display:grid;place-items:center;transition:.2s}.vid .go:hover i{transform:scale(1.1)}.vid .go i:before{content:"";border:solid #0000;border-width:.48em 0 .48em .8em;border-left-color:#fff;margin-left:.16em}.vid .go span{align-self:flex-end;padding-bottom:.55em}
-section{padding-block:clamp(64px,10vw,140px)}section h2{margin-bottom:.5em}.pd{color:var(--green);font-size:clamp(4.5rem,11vw,9rem)!important;letter-spacing:-.05em!important;margin-bottom:.1em!important}.pd+.lock{margin-bottom:2.2em;font-size:1.2rem}
-.knot{height:290vh;padding:0;background:var(--night);color:#fff}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.pin h2{position:absolute;inset-inline:20px;top:50%;text-align:center;transform:translateY(-50%);font-size:clamp(2.6rem,7.4vw,7rem);transition:opacity .25s;text-shadow:0 0 60px #1c1c1e,0 0 30px #1c1c1e,0 0 30px #1c1c1e;pointer-events:none}.pin h2.b{top:24%}.pin h2.h{opacity:0}
-.knot.light .pin{background:#fff;color:var(--ink)}.pin{background:var(--night);transition:background .5s,color .4s}.knot.light h2{text-shadow:none}
-.green{background:var(--deep);color:#fff}.green h2{text-align:center}.amb{background:var(--tint)}.white{background:#fff}.white .file,.white .res,.white .inv div:not(.ok){background:var(--mist);box-shadow:none}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);margin-top:clamp(40px,6vw,80px);border-top:2px solid var(--ink);padding-top:28px}.facts b{font-size:2.6rem;letter-spacing:-.03em;line-height:1.1}.facts p{margin:.3em 0 0;max-width:34em}.facts a{color:inherit}
-.start{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin:0;padding:0;list-style:none}.start li{border-top:6px solid var(--lime);padding-top:18px}.start b{display:block;font-size:1.65rem;line-height:1.15;margin-bottom:.4em}
-.end{background:var(--green);color:var(--paper);text-align:start}.end .btn{background:var(--ink);font-size:1.25rem;padding:.9em 1.5em;margin-top:.4em}.end p{margin:1.4em 0 0}.end a:not(.btn){color:inherit;font-weight:700}
-footer{background:var(--green);color:var(--paper);padding-bottom:28px;font-size:.94em}
-.sub{font-size:1.25rem;max-width:36em;margin:-.6em 0 1.8em}
-@media(max-width:480px){.hd a span{display:none}}@media(max-width:760px){.pin h2.b{padding-inline:26px 0;text-align:start}.start,.facts{grid-template-columns:1fr}.hd nav{gap:1em}.vid{margin-inline:-8px}.pin h2.b{top:9%;inset-inline-start:20px}.knot{height:240vh}}
-@media(prefers-reduced-motion:reduce){.knot{height:auto}.pin{position:relative}html{scroll-behavior:auto}}
-</style></head><body>
-<header class="hero"><div class="wrap"><div class="hd"><a href="https://www.meeting-scheduled.com/he/"><img src="logo.svg" alt=""><span>Paid <small>מאת MeetingScheduled</small></span></a><nav><button type="button" id="mute">צליל פועל</button><a href="present/">למצגת</a></nav></div>
-<h1>כמה חייבים לכם עכשיו?</h1><div data-w="money"></div>
-<div class="vid" id="film"><video id="v" playsinline preload="none" poster="poster.jpg?v=12" src="film.mp4?v=12"></video><button class="go" id="go" type="button" aria-label="להפעיל את הסרט"><i></i><span>לצפות בסרט, 1:33</span></button></div></div></header>
+<section class="section wrap" id="demo">
+  <div class="sectionhead"><div><p class="eyebrow">התנסות בנתוני הדגמה</p><h2>מה משתנה בתיק <br>כשרונית עונה?</h2></div>
+    <p>ירדן פונה לרונית מברוש הפצה לגבי שש חשבוניות פתוחות בסך <bdi>₪4,680</bdi>. בחרו תשובה וראו מה נשלח, מה נרשם בכרטיס ומתי הטיפול חוזר לצוות הגבייה.</p></div>
+  <div id="sim" data-w="sim"></div>
+  <p class="editor-note">כשאיש הקשר מתחלף, ירדן מבקשת את פרטי המחליף, מעדכנת את כרטיס הלקוח ופונה אליו בפעם הבאה. כשלקוחה מדווחת על חיוב כפול, התשובה נשמרת בתיק והפניות מושהות לבירור.</p>
+  <details class="tool" id="yarden"><summary>להכיר את ירדן ולשמוע את השיחה המלאה עם רונית</summary><div class="toolcontent"><div data-w="yarden"></div><div data-w="call" class="call-sample"></div></div></details>
+  <details class="tool" id="pay"><summary>מה רונית מקבלת בוואטסאפ ובמייל?</summary><div class="toolcontent"><p>החשבוניות ופרטי התשלום יוצאים בערוצים שרונית אישרה. אם היא שולחת צילום צ׳ק, הפרטים נכנסים לכרטיס ונקבעת בדיקה למועד הפירעון. בחרו אפשרות בקישור שלה.</p><div data-w="pay"></div></div></details>
+</section>
 
-<section class="knot" id="knot"><div class="pin"><div data-w="tangle" style="position:absolute;inset:0"></div><h2 class="a">כל פרט אצל<br>מישהו אחר.</h2><h2 class="b h">עם <span style="color:var(--green)">Paid</span>, קו אחד.</h2></div></section>
+<section class="section bankband" id="bank"><div class="wrap">
+  <div class="sectionhead"><div><p class="eyebrow">התאמת תקבולים</p><h2>״העברתי״. <br>מה נסגר בפועל?</h2></div>
+    <p>האסמכתה נשמרת בתיק והתזכורות נעצרות. בזכות החיבור לבנק, כשההעברה נכנסת, <bdi>Paid</bdi> משייכת אותה לחשבוניות המתאימות. כשהשיוך ודאי והארגון אישר סגירה אוטומטית, היתרה מתעדכנת בפריוריטי. נסו העברה מלאה, חצי מהסכום, או העברה בלי קוד ששני לקוחות יכולים להתאים לה.</p></div>
+  <div data-w="bank"></div>
+</div></section>
 
-<section id="aging"><div class="wrap"><h2>גיול חובות, עד הלקוח.</h2><div data-w="aging"></div></div></section>
+<section class="section wrap" id="board">
+  <div class="sectionhead"><div><p class="eyebrow">עמדת מנהלת הגבייה</p><h2>מי שילם ומי צריך <br>שתיכנסו לתמונה?</h2></div>
+    <p>לחצו על סטטוס ופתחו תיק. אפשר לעבור מהסכום לשיחות שכבר התקיימו ולשיחה הבאה שירדן מתכננת, לעצור פניות או לקחת את הטיפול לידיים.</p></div>
+  <div data-w="board"></div>
+  <details class="tool" id="aging"><summary>מה מרכיב את יתרת החוב בדוח הגיול?</summary><div class="toolcontent"><p>בחרו גיל חוב ואז לקוח כדי לראות אילו תיקים עומדים מאחורי הסכום.</p><div data-w="aging"></div></div></details>
+  <details class="tool" id="policy"><summary>איך משנים את תדירות השיחות או עוצרים חיוג?</summary><div class="toolcontent"><div data-w="policy"></div></div></details>
+</section>
 
-<section class="white" id="yarden"><div class="wrap"><h2 class="pd">Paid</h2><div class="lock">מאת <img src="logo.svg" alt=""><b>MeetingScheduled</b></div><div data-w="yarden"></div></div></section>
-
-<section id="sim"><div class="wrap"><h2>מה רונית תענה?</h2><p class="sub">הסוכנת התקשרה לגבי ₪4,680. בחרו תשובה.</p><div data-w="sim"></div></div></section>
-
-<section class="green"><div class="wrap"><h2>ככה זה נשמע.</h2><div data-w="call"></div></div></section>
-
-<section id="pay"><div class="wrap"><h2>איך נוח לכם לשלם?</h2><p class="sub">זה מה שרונית מקבלת בסוף השיחה. בחרו במקומה.</p><div data-w="pay"></div></div></section>
-
-<section class="amb"><div class="wrap"><h2>אתם קובעים מתי חוזרים.</h2><div data-w="policy"></div></div></section>
-
-<section class="white"><div class="wrap"><h2>נכנס כסף. ממי?</h2><div data-w="bank"></div></div></section>
-
-<section id="board"><div class="wrap"><h2>הבוקר שלכם נראה ככה.</h2><div data-w="board"></div></div></section>
-
-<section class="white"><div class="wrap"><h2>כמה עולה לכם לרדוף?</h2><div data-w="calc"></div>
-<div class="facts"><div><b>46%</b><p>מהלקוחות העסקיים בסקר ישראלי שילמו אחרי יותר מ-45 יום. שנה קודם היו 33%. <a href="https://www.sba.org.il/hb/PolicyAndInformation/Researches/Documents/MusarTashlumim2024%20mungsh%2027.4.pdf">הסוכנות לעסקים קטנים, 2024</a></p></div><div><b>3 שעות בשבוע</b><p>או יותר הולכות על טיפול בחובות לקוחות אצל 76% מהעסקים בסקר עולמי. <a href="https://www.chaserhq.com/the-2026-accounts-receivable-report">Chaser, 2026</a></p></div></div></div></section>
-
-<section class="green"><div class="wrap"><h2 style="text-align:start">מה צריך כדי להתחיל.</h2><ul class="start"><li><b>קבוצה אחת של לקוחות</b>אתם מאשרים למי פונים, באיזה נוסח ומתי עוצרים.</li><li><b>גישה לחשבוניות ולבנק</b>פריוריטי או מערכת אחרת. מתחילים בקריאה בלבד ובודקים יחד שהסכומים נכונים.</li><li><b>כללים למידע</b>קובעים מראש מי רואה תיקים, מי שומע הקלטות ולכמה זמן הן נשמרות.</li></ul></div></section>
-
-<section class="end"><div class="wrap"><h2>נעשה את זה על<br>הלקוחות שלכם?</h2><a class="btn" href="https://cal.com/meeting-scheduled/45-min-meeting">לקבוע שיחה</a><p>או בטלפון: <a href="tel:+972538276288"><span class="n">053-827-6288</span></a></p></div></section>
-<footer><div class="wrap">השמות והסכומים להמחשה.</div></footer>
-<script src="kit.js?v=12"></script>
-<script>
-const $=s=>document.querySelector(s),v=$('#v'),go=$('#go');
-go.onclick=()=>{v.currentTime=0;v.controls=true;v.play();go.hidden=true;go.style.display='none'};v.onended=()=>{v.controls=false;go.style.display='';go.querySelector('span').textContent='לצפות שוב'};
-$('#mute').onclick=e=>{K.mute=!K.mute;e.target.textContent=K.mute?'צליל כבוי':'צליל פועל'};
-const kn=$('#knot'),t=kn.querySelector('[data-w]'),a=kn.querySelector('.a'),b=kn.querySelector('.b'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const sc=()=>{const r=kn.getBoundingClientRect(),p=rm?1:Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const q=(p-.22)/.5;t.set(q);a.classList.toggle('h',p>.27);b.classList.toggle('h',p<.6);kn.classList.toggle('light',p>.56)};addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.replay&&e.target.replay()}}),{threshold:.45});document.querySelectorAll('[data-w=sim],[data-w=bank],[data-w=yarden]').forEach(e=>io.observe(e));
-</script></body></html>
+<section class="assurance" id="enterprise" aria-labelledby="enterprise-title"><div class="wrap assurance-grid">
+  <div class="assurance-intro"><p class="eyebrow">הטמעה בארגון</p><h2 id="enterprise-title">לפני שפותחים<br>גישה למערכת.</h2>
+    <p>כדי שכספים, מערכות מידע ומנהלת הגבייה יוכלו לאשר פיילוט, מסכמים מראש לאיזה מידע ניגשים, מי מוסמך לפעול ומה קורה כשיש ספק.</p>
+    <a class="under" href="#pilot">כך בודקים את זה בפיילוט ↓</a></div>
+  <div class="qa">
+    <details open><summary>מי מחליט אם לסגור חוב?</summary><p>החשבות קובעת את כללי הסגירה. אפשר להתחיל כשכל התאמה מחכה לאישור. בהמשך, אם מאשרים סגירה אוטומטית, תקבול שזוהה בוודאות משויך לחשבוניות שלו. תשלום חלקי או העברה עם כמה שיוכים אפשריים מגיעים להכרעה עם הסכום והחשבוניות הרלוונטיות.</p><a href="#bank">לבדיקת העברה חלקית בדמו ↑</a></details>
+    <details><summary>איזו גישה נדרשת לבנק ולפריוריטי?</summary><p>בשלב הבדיקה ממפים לקוחות, אנשי קשר, חשבוניות, יתרות ותנועות זכות. מתחילים בהרשאת קריאה ובודקים מדגם מול הנהלת החשבונות. כל כתיבה חזרה ל־ERP דורשת הרשאה וכללים שהארגון מאשר בנפרד. הרשאה לקריאת תנועות לצורך התאמה אינה הרשאה להעביר כסף. ב־ERP אחר בודקים את הממשק והשדות לפני קביעת היקף החיבור.</p></details>
+    <details><summary>מה מונע פנייה כפולה או שיחה ללקוח שכבר שילם?</summary><p>תשובת לקוח, אסמכתה או מחלוקת נשמרות בתיק ועוצרות את רצף הפניות לבירור. גם התחייבות לתאריך עתידי משנה את מועד המעקב. אם נתוני החשבוניות חסרים או לא עדכניים, התיק ממתין לאימות. ירדן מוודאת שהיא מדברת עם איש הקשר לתשלומים לפני מסירת פרטי החוב. מנהלת הגבייה רואה את ההיסטוריה, יכולה להחריג לקוחות רגישים מראש ולעצור פניות במהלך העבודה.</p></details>
+    <details><summary>מי יכול לראות פרטי לקוח או לשמוע הקלטה?</summary><p>לפני חיבור ממפים עם אבטחת המידע מי צריך גישה לכרטיס, לתיעוד הכספי ולהקלטות. הפעלת קול, טלפוניה, מייל ווואטסאפ כרוכה בעיבוד אצל ספקי הערוצים הרלוונטיים. לפני הפיילוט מסכמים בכתב איזה מידע מגיע לכל ספק, באיזו מדינה הוא מעובד, מתי הוא נמחק ומי מודיע לארגון על אירוע אבטחה. דרישות כמו SSO, מיקום אחסון או תקופת שמירה מסוימת נבדקות מול התצורה המוצעת.</p></details>
+    <details><summary>איך בודקים שהחיבור יעמוד בנפח שלנו?</summary><p>מערכות המידע והכספים בוחרים קבוצת ניסיון מייצגת, כולל תיקים עם כמה חשבוניות, משלמים משותפים ומחלוקות. מסכמים תדירות סנכרון, חלונות חיוג, מגבלות עומס ומי מקבל חריגים ומי עוצר את החיוג במקרה של תקלה. מרחיבים את הקבוצה אחרי שבודקים עדכניות נתונים, התאמות ויכולת עצירה בעומס המוסכם.</p></details>
+    <details><summary>ואם נצטרך לעצור באמצע?</summary><p>מנהלת הגבייה יכולה לעצור את החיוג ולראות אילו הבטחות תשלום ובירורים עדיין פתוחים. לפני ההפעלה מסכמים מי בצוות ימשיך לטפל בהם, איך מקבלים את התיעוד הדרוש ואיך מבטלים את הרשאות החיבור ומוחקים מידע בסיום ההתקשרות.</p></details>
+    <details><summary>איך נדע שהפיילוט מצדיק את העלות?</summary><p>משווים אותה קבוצת לקוחות לפני הפיילוט ובמהלכו. מודדים זמן צוות לבירור תיק, פניות חוזרות אחרי תשובה והבטחות שנבדקו במועד. מפרידים בין כסף שהובטח, כסף שנכנס וחשבוניות שהוסדרו. את עלויות החיבור והשימוש בקול ובהודעות בוחנים מול היקף הפעילות בפועל.</p><a href="#cost">לחישוב זמן העבודה אצלכם ↓</a></details>
+  </div>
+</div></section>
+<section class="section wrap pilot" id="pilot">
+  <div class="sectionhead"><div><p class="eyebrow">מה נדרש מכם</p><h2>מתחילים בקבוצת <br>לקוחות אחת.</h2></div><p>בפגישת ההיכרות בוחרים יחד תהליך גבייה מוכר, את מי שיאשר את התוצאות ואילו מדדים יצדיקו הרחבה.</p></div>
+  <ul class="owners"><li><h3>מנהלת הגבייה</h3><p>בוחרת לקוחות, מאשרת את נוסח הפנייה והערוצים, וקובעת מי מטפל בתשובה שדורשת אדם.</p></li><li><h3>כספים ומערכות מידע</h3><p>בודקים מדגם חשבוניות ותנועות בנק, מאשרים הרשאות ומחליטים יחד מה נסגר אוטומטית.</p></li><li><h3>אבטחת מידע ורכש</h3><p>עוברים על ספקים והרשאות, תנאי שמירה ומחיקה, עלויות ואחריות במקרה של תקלה.</p></li></ul>
+  <details class="tool" id="cost"><summary>כמה זמן הצוות שלכם משקיע היום במעקב?</summary><div class="toolcontent"><p>הזינו את היקף העבודה של קבוצת הלקוחות שבחרתם. התוצאה היא אומדן לעלות הזמן הקיים, לפני מדידת החיסכון בפיילוט.</p><div data-w="calc"></div><div class="sources"><p>בסקר מוסר התשלומים לשנת 2024, הסוכנות לעסקים קטנים ובינוניים מצאה כי 46% מהלקוחות במגזר העסקי שילמו לספקים אחרי יותר מ־45 יום. <a href="https://www.sba.org.il/hb/PolicyAndInformation/Researches/Documents/MusarTashlumim2024%20mungsh%2027.4.pdf">הדוח הישראלי</a></p><p>בסקר בינלאומי של Chaser בקרב יותר מ־300 אנשי כספים וחשבונאות, 76% דיווחו על לפחות שלוש שעות בשבוע לטיפול בחובות לקוחות. <a href="https://www.chaserhq.com/the-2026-accounts-receivable-report">סקר Chaser לשנת 2026</a></p></div></div></details>
+  <div class="closing"><div><h2>איך זה יעבוד אצלכם?</h2><p>נעבור על התהליך שלכם מהחשבונית ועד לתקבול.</p></div><a class="action" href="https://cal.com/meeting-scheduled/45-min-meeting">לתיאום שיחת התאמה ←</a></div>
+</section></main>
+<footer class="wrap foot"><span>הלקוחות, הסכומים והפעולות בעמוד הם להמחשה.</span><a href="present/">למצגת המלאה</a><a href="tel:+972538276288"><bdi>053-827-6288</bdi></a><button type="button" id="mute" aria-pressed="false">השתקת צלילי ההתנסות</button></footer>
+<script src="kit.js?v=13"></script><script src="landing.js?v=13"></script></body></html>

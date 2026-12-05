@@ -26,7 +26,7 @@ W.sim=el=>{
  const o=$('<div class="opts"></div>'),g=$(`<div class="sim"><div class="phone"><header>רונית · ברוש הפצה</header><div class="msgs" aria-live="polite"></div></div><div class="file"><div class="top"><div><h3>ברוש הפצה</h3><span>6 חשבוניות פתוחות</span></div><span class="st"></span></div><div class="sum">${n(4680)}</div><ul class="log"></ul></div><div class="next"><h4>מה עכשיו</h4><div class="nx"></div><div class="calls"></div></div></div>`);
  el.append(o,g);const q=s=>g.querySelector(s);let tk=0;
  const run=(k,fast)=>{const me=++tk;[...o.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
-  q('.msgs').innerHTML='<div class="m me">שלום רונית, מצורפות החשבוניות לחודש נובמבר.</div>';q('.log').innerHTML='';q('.st').innerHTML='<span class="pill">בשיחה</span>';q('.nx').innerHTML='<strong>…</strong>';q('.calls').innerHTML=D.map(d=>`<div>${d}</div>`).join('');
+  q('.msgs').innerHTML='<div class="m me">שלום רונית, את עדיין אשת הקשר לתשלומים?</div>';q('.log').innerHTML='';q('.st').innerHTML='<span class="pill">בשיחה</span>';q('.nx').innerHTML='<strong>…</strong>';q('.calls').innerHTML=D.map(d=>`<div>${d}</div>`).join('');
   const ev=S[k][1];const go=i=>{if(me!==tk||i>=ev.length)return;const [t,a,b,c]=ev[i];
    if(t==='call'){q('.msgs').append($(`<div class="m cl pp">☎ ${a}</div>`));fast||snd.tick()}
    if(t==='me'||t==='them'){q('.msgs').append($(`<div class="m ${t==='me'?'me':''} pp">${a}</div>`));fast||snd.msg()}
@@ -137,7 +137,7 @@ W.tangle=el=>{const r=$(`<div class="tangle"><canvas></canvas>${CH.map(c=>`<div 
   const k=cl((p-.55)/.35);x.strokeStyle=`rgb(${mx(236,180,k)},${mx(98,72,k)},${mx(132,97,k)})`;x.lineWidth=w<720?4:6;x.lineJoin=x.lineCap='round';x.stroke();
   const SC=[[.16,.2,-8],[.82,.18,6],[.15,.78,7],[.8,.8,-7],[.5,.12,3]];const q=es((p-.3)/.6);chips.forEach((c,i)=>{const bw=c.offsetWidth,bh=c.offsetHeight;const tx=SC[i][0]*w-bw/2,ty=SC[i][1]*h-bh/2,f=(i+.5)/5;const lx=V?w-60-bw:w*(1-f)-bw/2,ly=V?h*(.12+f*.76)-bh/2:h*.5-bh/2+(i%2?1:-1)*0;c.style.transform=`translate(${cl(mx(tx,lx,q),6,w-bw-6)}px,${mx(ty,ly,q)}px) rotate(${mx(SC[i][2],0,q)}deg)`;em[i].style.height=`${cl((p-.75-i*.03)/.1)*1.4}em`})};
  const ro=new ResizeObserver(()=>{w=r.clientWidth;h=r.clientHeight;paint()});ro.observe(r);
- el.set=v=>{const was=p;p=cl(v);if(was<.96&&p>=.96&&!still){last=performance.now();const f=()=>{const t=(performance.now()-last)/1000;wob=Math.sin(t*38)*h*.06*Math.exp(-t*3.2);paint();t<1.6?requestAnimationFrame(f):(wob=0,paint())};snd.step(0);f()}paint()};
+ el.set=v=>{const was=p;p=cl(v);if(was<.96&&p>=.96&&!still){last=performance.now();const f=()=>{const t=(performance.now()-last)/1000;wob=Math.sin(t*38)*h*.06*Math.exp(-t*3.2);paint();t<1.6?requestAnimationFrame(f):(wob=0,paint())};if(!el.hasAttribute('aria-hidden'))snd.step(0);f()}paint()};
  el.play=()=>{const s=performance.now();const f=()=>{const t=(performance.now()-s)/1300;el.set(t);if(t<1)requestAnimationFrame(f)};f()}};
 
 K.mount=(root=document)=>root.querySelectorAll('[data-w]').forEach(e=>{if(e._m)return;e._m=1;e.classList.add('w');W[e.dataset.w](e)});
