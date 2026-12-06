@@ -286,7 +286,12 @@ section{padding:40px 0;scroll-margin-top:64px}
 .rules{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
 .rules button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600;color:var(--muted)}
 .rules button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.q{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;background:#fff;transition:border-color .2s,background .2s}
+.q{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;background:#fff;transition:border-color .2s,background .2s;width:100%;text-align:start;cursor:pointer}
+.q:hover{border-color:var(--rose)}
+.q.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.q .see{font-size:12.5px;font-weight:700;color:var(--rose);white-space:nowrap}
+.q.sel .see{color:var(--ink)}
+.wascreen{cursor:pointer;user-select:none}
 .q b{font-size:15px}.q small{display:block;font-size:12.5px;color:var(--muted)}
 .q .p{font-weight:800;font-size:16px}
 .q.win{border-color:var(--rose);background:var(--rose-t)}
@@ -545,11 +550,12 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
     <p class="sec-p">קריאה שצריכה הצעת מחיר יוצאת לכמה ספקים בבת אחת. כל אחד מקבל אותה בשפה שלו, והתשובות חוזרות למשרד בעברית.</p>
     <div class="wa">
       <div>
-        <div class="phone"><div class="wascreen">
-          <div class="wa-top"><i>S</i><div>Сергей · איטום<small>רוסית · מתורגם למשרד</small></div></div>
+        <div class="phone"><div class="wascreen" id="waScreen">
+          <div class="wa-top"><i id="waAv">ע</i><div><span id="waName">עמית · איטום</span><small id="waSub">עברית</small></div></div>
           <div class="chat" id="chat"></div>
         </div></div>
         <div class="wa-ctl"><button class="btn pri sm" id="waNext">הצעד הבא ←</button><button class="btn sm" id="waReset">מההתחלה</button></div>
+        <div class="sim" style="text-align:center;margin-top:6px">לוחצים על הטלפון כדי להתקדם, ועל ספק ברשימה כדי לראות את השיחה איתו.</div>
       </div>
       <div class="card qcard reveal">
         <h3>הצעות לאיטום · הרצל 12, דירה 9</h3>
@@ -853,26 +859,54 @@ function calc(){const B_=+$('#cB').value,S=+$('#cS').value,P=+$('#cP').value/100
  $('#oSum').innerHTML=extra>0?`כלומר: <b>עוד ${extra} בניינים</b> עם אותו צוות, או <b>מחיר נמוך ב-${nis(Math.round(save))} בחודש</b> לכל בניין. בבניין קטן של 12 דירות זה ${nis(Math.round(save/12))} לדירה.`:'כשאף עבודה לא קורה לבד, כל בניין נוסף דורש עוד זמן של הצוות.'}
 ['cB','cS','cP','cW'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
 
-/* 5 · tender */
-const WA=[
- ['sys','הקריאה יצאה לשלושה אנשי איטום · שלישי 10:05'],
- ['biz','Здравствуйте, Сергей. Протечка в потолке: Герцль 12, кв. 9, под крышей. Можете дать цену и ближайшую дату?','שלום סרגיי. רטיבות בתקרה: הרצל 12, דירה 9, מתחת לגג. אפשר מחיר ומועד קרוב?',true],
- ['cust','Посмотрел фото. 3 900 ₪, могу в четверг утром.','ראיתי את התמונות. ₪3,900, יכול ביום חמישי בבוקר.'],
- ['biz','Спасибо! Передаём на утверждение комитету дома.','תודה! מעבירים לאישור ועד הבית.'],
- ['sys','אורית מהוועד אישרה · שלישי 14:20'],
- ['biz','Утверждено. Четверг, 9:00. Код входа: 1590. Пожалуйста, сфотографируйте до и после.','אושר. חמישי, 9:00. קוד כניסה: 1590. נא לצלם לפני ואחרי.'],
- ['cust','Принято, спасибо.','התקבל, תודה.']];
-const QS=[{n:'סרגיי',l:'רוסית',p:3900,d:'חמישי',dn:2,t:'10:40',at:2},{n:'עמית',l:'עברית',p:4600,d:'שני הבא',dn:6,t:'10:12',at:1},{n:'ואליד',l:'ערבית',p:4200,d:'ראשון',dn:5,t:'11:30',at:3}];
-let waStep=1,rule='cheap';
-function drawWA(){const chat=$('#chat');chat.innerHTML='';
- WA.slice(0,waStep).forEach(([w,t,h,pics])=>{const el=document.createElement('div');el.className='wb '+w;el.dir=w==='sys'?'rtl':'ltr';el.innerHTML=t+(pics?'<div class="pics"><span></span><span></span></div>':'')+(h?`<span class="tr">${h}</span>`:'');chat.appendChild(el);requestAnimationFrame(()=>el.classList.add('show'))});
+/* 6 · tender: one chat per vendor, Hebrew first */
+const TV={
+ amit:{n:'עמית',l:'עברית',av:'ע',name:'עמית · איטום',sub:'עברית',dir:'rtl',p:4600,d:'שני הבא',dn:6,t:'10:12',
+  ask:['שלום עמית. רטיבות בתקרה: הרצל 12, דירה 9, מתחת לגג. אפשר מחיר ומועד קרוב?'],
+  reply:['ראיתי את התמונות. ₪4,600, יכול ביום שני הבא.'],
+  w1:['תודה! מעבירים לאישור ועד הבית.'],w2:['אושר. שני, 9:00. קוד כניסה: 1590. נא לצלם לפני ואחרי.'],w3:['התקבל, תודה.'],
+  lose:['תודה עמית, הפעם נבחרה הצעה אחרת. נשלח לך את הקריאה הבאה.']},
+ sergei:{n:'סרגיי',l:'רוסית',av:'S',name:'Сергей · איטום',sub:'רוסית · מתורגם למשרד',dir:'ltr',p:3900,d:'חמישי',dn:2,t:'10:40',
+  ask:['Здравствуйте, Сергей. Протечка в потолке: Герцль 12, кв. 9, под крышей. Можете дать цену и ближайшую дату?','שלום סרגיי. רטיבות בתקרה: הרצל 12, דירה 9, מתחת לגג. אפשר מחיר ומועד קרוב?'],
+  reply:['Посмотрел фото. 3 900 ₪, могу в четверг утром.','ראיתי את התמונות. ₪3,900, יכול ביום חמישי בבוקר.'],
+  w1:['Спасибо! Передаём на утверждение комитету дома.','תודה! מעבירים לאישור ועד הבית.'],
+  w2:['Утверждено. Четверг, 9:00. Код входа: 1590. Пожалуйста, сфотографируйте до и после.','אושר. חמישי, 9:00. קוד כניסה: 1590. נא לצלם לפני ואחרי.'],
+  w3:['Принято, спасибо.','התקבל, תודה.'],
+  lose:['Спасибо, Сергей. В этот раз выбрали другое предложение. Пришлём вам следующую заявку.','תודה סרגיי, הפעם נבחרה הצעה אחרת. נשלח לך את הקריאה הבאה.']},
+ walid:{n:'ואליד',l:'ערבית',av:'و',name:'وليد · איטום',sub:'ערבית · מתורגם למשרד',dir:'rtl',p:4200,d:'ראשון',dn:5,t:'11:30',
+  ask:['مرحبا وليد. رطوبة في السقف: هرتسل 12، شقة 9، تحت السطح. ممكن سعر وأقرب موعد؟','שלום ואליד. רטיבות בתקרה: הרצל 12, דירה 9, מתחת לגג. אפשר מחיר ומועד קרוב?'],
+  reply:['شفت الصور. 4,200 ₪، بقدر يوم الأحد.','ראיתי את התמונות. ₪4,200, יכול ביום ראשון.'],
+  w1:['شكرا! بنبعث للجنة البناية للموافقة.','תודה! מעבירים לאישור ועד הבית.'],
+  w2:['تمت الموافقة. الأحد، 9:00. كود الدخول: 1590. صوّر قبل وبعد لو سمحت.','אושר. ראשון, 9:00. קוד כניסה: 1590. נא לצלם לפני ואחרי.'],
+  w3:['تمام، شكرا.','התקבל, תודה.'],
+  lose:['شكرا وليد، هالمرة اخترنا عرض ثاني. بنبعتلك الطلب الجاي.','תודה ואליד, הפעם נבחרה הצעה אחרת. נשלח לך את הקריאה הבאה.']}};
+const TORDER=['amit','sergei','walid'];
+let tv='amit',waStep=1,rule='cheap';
+const ruleSort=(a,b)=>rule==='cheap'?a.p-b.p:rule==='soon'?a.dn-b.dn:a.t.localeCompare(b.t);
+const pickOf=list=>list.length?[...list].sort(ruleSort)[0]:null;
+function waMsgs(){const v=TV[tv],win=pickOf(Object.values(TV));
+ const m=[['sys','הקריאה יצאה לשלושה אנשי איטום · שלישי 10:05'],['biz',...v.ask,1],['cust',...v.reply]];
+ if(win===v)m.push(['biz',...v.w1],['sys','אורית מהוועד אישרה · שלישי 14:20'],['biz',...v.w2],['cust',...v.w3]);
+ else m.push(['sys',`נבחרה ההצעה של ${win.n} · שלישי 14:20`],['biz',...v.lose]);
+ return m}
+function drawWA(){const v=TV[tv],m=waMsgs();if(waStep>m.length)waStep=m.length;
+ $('#waAv').textContent=v.av;$('#waName').textContent=v.name;$('#waSub').textContent=v.sub;
+ const chat=$('#chat');chat.innerHTML='';
+ m.slice(0,waStep).forEach(([w,t,a,b])=>{const tr=typeof a==='string'?a:null,pics=a===1||b===1;
+  const el=document.createElement('div');el.className='wb '+w;el.dir=w==='sys'?'rtl':v.dir;
+  el.innerHTML=t+(pics?'<div class="pics"><span></span><span></span></div>':'')+(tr?`<span class="tr">${tr}</span>`:'');
+  chat.appendChild(el);requestAnimationFrame(()=>el.classList.add('show'))});
  chat.scrollTop=chat.scrollHeight;drawQ()}
-function drawQ(){const have=QS.filter(q=>waStep>q.at||waStep>=4);
- const pick=have.length?[...have].sort((a,b)=>rule==='cheap'?a.p-b.p:rule==='soon'?a.dn-b.dn:a.t.localeCompare(b.t))[0]:null;
- $('#qs').innerHTML=QS.map(q=>{const in_=have.includes(q);return `<div class="q ${in_?'':'wait'} ${pick===q?'win':''}"><span><b>${q.n}<span class="lang">${q.l}</span></b><small>${in_?`ענה ב-${q.t} · ${q.d}`:'עוד לא ענה'}</small></span><span></span><span class="p">${in_?nis(q.p):'מחכה'}</span></div>`}).join('');
- $('#qnote').textContent=pick?`לפי הכלל ״${$('#rules .on').textContent}״ נבחר ${pick.n}. המחיר לבניין מעל ₪2,000, אז ההצעה עוברת לאישור הוועד.`:'ההצעות יופיעו כאן כשהספקים עונים.'}
-$$('#rules button').forEach(b=>b.onclick=()=>{rule=b.dataset.r;$$('#rules button').forEach(x=>x.classList.toggle('on',x===b));drawQ()});
-$('#waNext').onclick=()=>{waStep=waStep>=WA.length?1:waStep+1;drawWA()};
+function drawQ(){const all=Object.values(TV),cur=TV[tv];
+ const have=waStep>=4?all:waStep===3?all.filter(q=>q.t<=cur.t):[];
+ const pick=pickOf(have);
+ $('#qs').innerHTML=TORDER.map(k=>{const q=TV[k],in_=have.includes(q);return `<button class="q ${in_?'':'wait'} ${pick===q?'win':''} ${k===tv?'sel':''}" data-v="${k}"><span><b>${q.n}<span class="lang">${q.l}</span></b><small>${in_?`ענה ב-${q.t} · ${q.d}`:'עוד לא ענה'}</small></span><span class="see">${k===tv?'פתוח בטלפון':'לשיחה ←'}</span><span class="p">${in_?nis(q.p):'מחכה'}</span></button>`}).join('');
+ $$('#qs .q').forEach(b=>b.onclick=()=>{tv=b.dataset.v;drawWA();if(innerWidth<900)$('#waScreen').scrollIntoView({behavior:'smooth',block:'center'})});
+ $('#qnote').textContent=!pick?'ההצעות יופיעו כאן כשהספקים עונים.':waStep>=4?`לפי הכלל ״${$('#rules .on').textContent}״ נבחר ${pick.n}. המחיר לבניין מעל ₪2,000, אז ההצעה עוברת לאישור הוועד.`:`כרגע מוביל ${pick.n}, לפי הכלל ״${$('#rules .on').textContent}״. עוד מחכים לתשובות.`}
+$$('#rules button').forEach(b=>b.onclick=()=>{rule=b.dataset.r;$$('#rules button').forEach(x=>x.classList.toggle('on',x===b));drawWA()});
+const waAdvance=()=>{waStep=waStep>=waMsgs().length?1:waStep+1;drawWA()};
+$('#waNext').onclick=waAdvance;
+$('#waScreen').addEventListener('click',waAdvance);
 $('#waReset').onclick=()=>{waStep=1;drawWA()};
 drawWA();
 
