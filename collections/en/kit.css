@@ -83,3 +83,6 @@ input[type=range]{width:100%;accent-color:var(--ink);height:1.8em;margin:0}
 .big .r b{color:var(--green)}
 
 .lock{display:flex;align-items:center;gap:.4em;color:var(--gray)}.lock img{width:1.3em}.lock b{color:var(--ink)}
+
+/* long call lines stay on two rows */
+.call .cap .long{font-size:.74em}.call .cap .long small{font-size:.57em}
