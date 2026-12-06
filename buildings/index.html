@@ -134,6 +134,13 @@ section{padding:40px 0;scroll-margin-top:64px}
 .vt{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
 .vt button{border:0;background:none;border-radius:9px;padding:7px 16px;font-weight:700;font-size:14.5px;color:var(--muted)}
 .vt button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.vt.big button{padding:8px 22px;text-align:start}
+.vt.big b{display:block;font-size:16px}
+.vt.big small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.vt.big button.on b{color:var(--rose2)}
+.eyal-only{display:none}
+body.eyal .eyal-only{display:block;outline:2px dashed var(--rose-b);outline-offset:12px;border-radius:12px}
+body.eyal .eyal-only::before{content:"רק אתה רואה את זה";display:inline-block;font-size:12.5px;font-weight:700;color:var(--rose2);background:var(--rose-t);border-radius:999px;padding:2px 10px;margin-bottom:10px}
 .scr{padding:16px}
 .scr-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .scr-top .who{flex:1;min-width:200px}
@@ -370,7 +377,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 <body>
 <div class="topbar"><div class="wrap">
   <a class="brand" href="../"><img src="../logo.svg?v=1" alt="" width="32" height="32"><span><b dir="ltr">MeetingScheduled</b> <span class="by">· קריאות ואחזקה לחברות ניהול</span></span></a>
-  <div class="links"><a class="back" href="#calc">המחשבון</a><a class="back" href="#trust">לפני שמתחילים</a><a class="back pri" href="#start">איך מתחילים</a></div>
+  <div class="links"><a class="back" href="#calc">המחשבון</a><a class="back" href="#trust">לפני שמתחילים</a><a class="back pri" href="#book">לקביעת שיחה</a></div>
 </div></div>
 
 <header class="hero"><div class="wrap hero-one">
@@ -387,9 +394,9 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 <main class="wrap">
   <!-- 1 -->
   <section id="screens">
-    <div class="sec-h"><span class="sec-n">1</span><h2>מה המשרד רואה בבוקר</h2></div>
-    <p class="sec-p">רוב העבודה כבר קרתה לבד: עבודות קבועות נפתחו, יצאו לספקים וחזרו לוועד עם תמונות. המשרד מטפל רק במה שצריך אדם. גם לספק ולוועד יש מסך משלהם.</p>
-    <div class="vt" id="scrTabs" style="margin-bottom:12px"><button data-v="office" class="on">המשרד</button><button data-v="vendor">הספק</button><button data-v="vaad">ועד הבית</button></div>
+    <div class="sec-h"><span class="sec-n">1</span><h2>שלושה מסכים: המשרד, הספק והוועד</h2></div>
+    <p class="sec-p">בבוקר המשרד רואה שרוב העבודה כבר קרתה לבד: עבודות קבועות נפתחו, יצאו לספקים וחזרו לוועד עם תמונות. המשרד מטפל רק במה שצריך אדם. לספק ולוועד יש מסך משלהם, עוברים ביניהם בכפתורים.</p>
+    <div class="vt big" id="scrTabs" style="margin-bottom:12px"><button data-v="office" class="on"><b>המשרד</b><small>כל הבניינים</small></button><button data-v="vendor"><b>הספק</b><small>רק העבודות שלו</small></button><button data-v="vaad"><b>ועד הבית</b><small>רק הבניין שלו</small></button></div>
 
     <div id="vOffice" class="card scr">
       <div class="scr-top"><div class="who"><b>הבוקר, בכל הבניינים</b><span class="sim">לוחצים על מספר כדי לסנן, ועל שורה כדי לראות מה קרה בה.</span></div></div>
@@ -617,6 +624,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 
   <!-- 9 -->
   <section id="start">
+    <div class="eyal-only">
     <div class="sec-h"><span class="sec-n">9</span><h2>איך מתחילים: שלב אחרי שלב</h2></div>
     <p class="sec-p">לא בונים הכל מראש. כל שלב עובד לבד, ואתם רואים אותו לפני שממשיכים לבא.</p>
     <div class="steps4">
@@ -637,7 +645,8 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
       </ul>
     </div>
     <p class="startnote">מתחילים בכמה בניינים. אחרי חודש בודקים כמה קריאות נסגרו בלי טלפון, כמה זמן עובר מהפתיחה ועד הסגירה, וכמה בניינים אפשר להוסיף עם אותו צוות.</p>
-    <div class="card book">
+    </div>
+    <div class="card book" id="book">
       <div><h3>רוצים לראות את זה על הבניינים שלכם?</h3><p>נקבע שיחה קצרה בזום, ניקח קריאה אמיתית מהשבוע שלכם ונראה איך היא נראית כאן.</p></div>
       <a class="btn" href="https://cal.com/meeting-scheduled/45-min-meeting">לקביעת שיחה ←</a>
     </div>
@@ -646,6 +655,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 <footer class="foot"><div class="wrap">MeetingScheduled · הבניינים, הספקים והסכומים בעמוד להמחשה</div></footer>
 
 <script>
+if(/[?&]eyal\b/.test(location.search)||location.hash==='#eyal')document.body.classList.add('eyal');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const nis=n=>'₪'+n.toLocaleString('en-US');
 let toastT;function toast(t,undo){$$('.toast').forEach(x=>x.remove());const el=document.createElement('div');el.className='toast';el.textContent=t;if(undo){const b=document.createElement('button');b.textContent='ביטול';b.onclick=()=>{el.remove();undo()};el.appendChild(b)}document.body.appendChild(el);clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),undo?6000:2800)}
