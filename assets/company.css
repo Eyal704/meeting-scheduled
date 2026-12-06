@@ -130,8 +130,16 @@ details.case > a { margin-bottom: 1.25rem; }
 .qa details:last-child { border-bottom: 1px solid var(--line); }
 .qa summary { cursor: pointer; font-weight: 650; }
 .qa p { padding-top: .55rem; }
-.about { display: flex; gap: 1rem; align-items: center; }
-.about img { width: 78px; height: 94px; border-radius: 14px; object-fit: cover; }
+#about .split { align-items: center; }
+.founder { display: grid; grid-template-columns: auto 1fr; gap: .65rem 1.4rem; align-items: center; }
+.founder img { grid-row: 1 / 3; width: 112px; height: 140px; border-radius: 14px; object-fit: cover; }
+.founder blockquote { margin: 0; align-self: end; font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 500; line-height: 1.4; text-wrap: balance; }
+.founder figcaption { align-self: start; color: var(--muted); }
+.founder strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 950px) {
+  .founder { gap: .5rem 1rem; }
+  .founder img { width: 80px; height: 100px; }
+}
 .contact { background: var(--rose-tint); }
 .contact-phones { margin: 0; padding: 0; list-style: none; }
 .contact-phones li { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; padding: .35rem 0; }
