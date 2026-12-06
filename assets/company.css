@@ -144,6 +144,10 @@ details.case > a { margin-bottom: 1.25rem; }
 .contact-phones { margin: 0; padding: 0; list-style: none; }
 .contact-phones li { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; padding: .35rem 0; }
 .contact-phones span { min-width: 6.4rem; color: var(--muted); }
+html[lang="en"] .contact-phones span { min-width: 7.75rem; }
+@media (max-width: 360px) {
+  .contact-phones li { column-gap: .5rem; font-size: .94rem; }
+}
 .contact-phones a { font-weight: 600; font-variant-numeric: tabular-nums; }
 .contact .copy p { color: var(--muted); }
 .contact .textlink { color: var(--rose); }
