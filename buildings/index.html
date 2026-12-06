@@ -8,14 +8,14 @@
 <meta name="color-scheme" content="light">
 <meta name="darkreader-lock">
 <title>קריאות ואחזקה לחברות ניהול בניינים | MeetingScheduled</title>
-<meta name="description" content="כל קריאה במקום אחד: מהתמונה של הדייר, דרך הספק והאישור של הוועד, ועד שהספק יודע כמה מגיע לו. עבודות מתוזמנות לכל בניין, הודעות לספקים בשפה שלהם, וכסף שקוף לכל קריאה.">
+<meta name="description" content="עבודות קבועות שנפתחות לבד בכל בניין, קריאות מהדיירים בלי טלפונים, וספקים בשפה שלהם. כך אותו צוות מחזיק יותר בניינים, ואפשר לתמחר גם בניין קטן במחיר שמשתלם לו.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="MeetingScheduled">
 <meta property="og:url" content="https://www.meeting-scheduled.com/buildings/">
-<meta property="og:title" content="דייר שלח תמונה של נזילה. מה קורה מכאן?">
-<meta property="og:description" content="מערכת קריאות ואחזקה לחברות ניהול בניינים: ספקים בשפה שלהם, אישור ועד בלחיצה, עבודות מתוזמנות לכל בניין.">
-<meta property="og:image" content="https://www.meeting-scheduled.com/buildings/og.jpg?v=1">
+<meta property="og:title" content="הוועד מקבל שירות בלי לבקש. ואתם מחזיקים יותר בניינים.">
+<meta property="og:description" content="מערכת אחזקה לחברות ניהול בניינים: עבודות קבועות שנפתחות לבד, קריאות בלי טלפונים, ויותר בניינים לאותו צוות.">
+<meta property="og:image" content="https://www.meeting-scheduled.com/buildings/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../logo.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -234,6 +234,34 @@ section{padding:40px 0;scroll-margin-top:64px}
 .chk label{display:flex;gap:8px;align-items:center;font-size:14.5px;padding:3px 0;cursor:pointer}
 .chk input{accent-color:var(--rose);width:16px;height:16px}
 
+/* 1 · growth + 2 · calculator */
+.schedbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.schedbar .bchips{margin:0}
+.bchips.stage button.on{background:var(--rose2);border-color:var(--rose2);color:#fff}
+.growline{font-size:15px;color:var(--ink);margin:0 0 10px;padding:9px 14px;background:var(--rose-t);border:1px solid var(--rose-b);border-radius:12px}
+.growline b{color:var(--rose2)}
+.keep{margin-top:16px;font-size:16.5px;font-weight:600;color:var(--rose2);text-align:center;max-width:760px;margin-inline:auto}
+.calc{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;padding:22px 24px}
+.cin{display:grid;gap:16px;align-content:start}
+.rg{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;cursor:pointer}
+.rg span{font-size:15.5px;font-weight:600;grid-column:1;grid-row:1}
+.rg small{grid-column:1;grid-row:2;font-size:12.5px;color:var(--muted)}
+.rg b{font-size:20px;font-weight:800;color:var(--rose2);grid-column:2;grid-row:1}
+.rg input{grid-column:1/-1;accent-color:var(--rose);width:100%;margin-top:4px}
+.cout{display:grid;gap:12px;align-content:start}
+.ct{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ct .l{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.ct2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp{display:grid;gap:6px}
+.cmp>div{display:grid;grid-template-columns:76px 1fr 44px;gap:8px;align-items:center;font-size:14px}
+.cmp .t{height:12px;background:#f1e6e9;border-radius:6px;overflow:hidden}
+.cmp .t i{display:block;height:100%;background:#d9a9b6;border-radius:6px;transition:width .5s}
+.cmp .t i.new{background:var(--rose)}
+.cmp b{font-size:17px;font-weight:800;text-align:end}
+.ct .big{font-size:30px;font-weight:800;color:var(--rose2);line-height:1.15}
+.csum{font-size:16px;font-weight:600;line-height:1.6}
+.csum b{color:var(--rose2)}
+
 /* 5 · tender */
 .wa{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
 .wascreen{background:#ece5dd;border-radius:24px;min-height:500px;overflow:hidden;display:flex;flex-direction:column}
@@ -308,7 +336,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 
 @media(max-width:1000px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.m3{grid-template-columns:1fr 1fr}.m3 .mc:first-child{grid-column:1/-1}}
 @media(max-width:900px){
-  .harmony,.console,.phones,.wa,.reqs{grid-template-columns:1fr}
+  .harmony,.console,.phones,.wa,.reqs,.calc,.ct2{grid-template-columns:1fr}
   .faq{grid-template-columns:1fr}
   .hero h1{font-size:38px}.lead{font-size:18.5px}
   .sec-p{padding-inline-start:0}
@@ -337,21 +365,62 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 </div></div>
 
 <header class="hero"><div class="wrap hero-one">
-  <h1>דייר שלח תמונה של נזילה.<br><span>מה קורה מכאן?</span></h1>
-  <p class="lead">כל קריאה במקום אחד: מהתמונה של הדייר, דרך הספק והאישור של הוועד, ועד שהספק יודע כמה מגיע לו. המשרד רואה מה דחוף היום, הספק מקבל את העבודה בשפה שלו, והוועד מאשר בלחיצה.</p>
+  <h1>הוועד מקבל שירות בלי לבקש.<br><span>ואתם מחזיקים יותר בניינים.</span></h1>
+  <p class="lead">כל עבודה קבועה נפתחת לבד במועד שלה, יוצאת לספק בשפה שלו וחוזרת לוועד עם תמונה. גם קריאה מדייר עוברת מהתמונה בוואטסאפ ועד התשלום לספק, בלי טלפונים. כך כל בניין מקבל יותר שירות, אותו צוות מחזיק יותר בניינים, ואפשר לתמחר גם בניין קטן במחיר שמשתלם לו.</p>
   <div class="chips">
-    <span class="chip">פניות מ<b>וואטסאפ, SMS ומייל</b> נפתחות כקריאה</span>
-    <span class="chip">הודעות לספק <b>בשפה שלו</b></span>
-    <span class="chip"><b>עבודות מתוזמנות</b> לכל בניין</span>
-    <span class="chip">כמה <b>נשאר לכם</b> מכל קריאה</span>
+    <span class="chip">עבודות קבועות <b>שנפתחות לבד</b></span>
+    <span class="chip"><b>יותר בניינים</b> לכל איש צוות</span>
+    <span class="chip">בניין קטן <b>במחיר שמשתלם</b></span>
+    <span class="chip">ספקים <b>בשפה שלהם</b></span>
   </div>
 </div></header>
 
 <main class="wrap">
   <!-- 1 -->
+  <section id="schedule">
+    <div class="sec-h"><span class="sec-n">1</span><h2>עבודות קבועות: השירות שהוועד מקבל בלי לבקש</h2></div>
+    <p class="sec-p">השירות הכי טוב הוא מה שקורה בבניין בלי שאף אחד ביקש. היום כל עבודה קבועה כזו היא עוד עבודה ידנית למשרד, ולכן מצמצמים אותן. כאן כל עבודה קבועה נפתחת לבד במועד שלה, יוצאת לספק עם הצ׳קליסט ומגיעה לוועד עם תמונות.</p>
+    <div class="schedbar"><div class="bchips" id="bchips"></div><div class="bchips stage" id="stage"><button data-g="1">חודש ראשון</button><button data-g="2">אחרי חצי שנה</button><button data-g="3" class="on">אחרי שנה</button></div></div>
+    <div class="growline" id="growline"></div>
+    <div class="card sched reveal"><div class="weeks" id="weeks"></div></div>
+    <div class="reqs">
+      <div>
+        <div class="card req reveal" id="req"></div>
+      </div>
+      <div class="card chk reveal">
+        <h3>הסבב החודשי של איש האחזקה</h3>
+        <div class="sim" style="margin:0 0 6px">צ׳קליסט לכל בניין. מה שלא תקין נפתח כקריאה, עם תמונה.</div>
+        <div id="chk"></div>
+      </div>
+    </div>
+    <p class="keep">בניין גדל לאט: מתחילים מכמה עבודות קבועות ומוסיפים עוד ועוד. כל מה שהבניין צריך, ומתי, כתוב אצלכם. ועד שמקבל שירות כזה לא מחפש חברת ניהול אחרת.</p>
+  </section>
+
+  <!-- 2 -->
+  <section id="calc">
+    <div class="sec-h"><span class="sec-n">2</span><h2>מה זה אומר לעסק: יותר בניינים, אותו צוות</h2></div>
+    <p class="sec-p">היום כל 30 עד 50 בניינים דורשים עוד איש אחזקה. כשחלק מהעבודה קורה לבד, אותו צוות מחזיק יותר בניינים, ואפשר לתמחר גם בניין קטן במחיר שמשתלם לו. שימו את המספרים שלכם:</p>
+    <div class="card calc reveal">
+      <div class="cin">
+        <label class="rg"><span>כמה בניינים אתם מנהלים</span><b id="vB"></b><input type="range" id="cB" min="20" max="400" step="5" value="100"></label>
+        <label class="rg"><span>כמה אנשים מטפלים באחזקה ובקריאות, במשרד ובשטח</span><b id="vS"></b><input type="range" id="cS" min="1" max="20" step="1" value="4"></label>
+        <label class="rg"><span>כמה מהעבודה תקרה לבד</span><small>קריאות שנסגרות בלי טלפון, ועבודות קבועות שנפתחות לבד</small><b id="vP"></b><input type="range" id="cP" min="0" max="50" step="5" value="30"></label>
+        <label class="rg"><span>עלות חודשית לעובד</span><b id="vW"></b><input type="range" id="cW" min="8000" max="25000" step="500" value="14000"></label>
+      </div>
+      <div class="cout">
+        <div class="ct"><div class="l">בניינים לכל איש צוות</div><div class="cmp"><div><span>היום</span><div class="t"><i id="bT"></i></div><b id="oT"></b></div><div><span>עם המערכת</span><div class="t"><i id="bN" class="new"></i></div><b id="oN"></b></div></div></div>
+        <div class="ct2"><div class="ct"><div class="l">אותו צוות יכול להחזיק</div><div class="big" id="oCap"></div><div class="sim" id="oExtra"></div></div>
+        <div class="ct"><div class="l">עלות הצוות לבניין בחודש</div><div class="big" id="oCost"></div><div class="sim" id="oCostT"></div></div></div>
+        <p class="csum" id="oSum"></p>
+        <div class="sim">חישוב פשוט: הצוות מטפל רק במה שלא קורה לבד. את האחוז האמיתי מודדים אצלכם אחרי חודש עבודה.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
   <section id="flow">
-    <div class="sec-h"><span class="sec-n">1</span><h2>קריאה אחת, מהתמונה ועד התשלום לספק</h2></div>
-    <p class="sec-p">בוחרים סוג קריאה, ועוברים שלב אחרי שלב כדי לראות מה קורה בה.</p>
+    <div class="sec-h"><span class="sec-n">3</span><h2>קריאה אחת, מהתמונה ועד התשלום לספק</h2></div>
+    <p class="sec-p">וכשמשהו נשבר באמצע: בוחרים סוג קריאה, ועוברים שלב אחרי שלב כדי לראות מה קורה בה, בלי טלפונים.</p>
     <div class="card player">
       <div class="scen" id="scen">
         <button data-s="leak" class="on">פיצוץ צנרת בחניון</button>
@@ -389,7 +458,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 
   <!-- 2 -->
   <section id="harmony">
-    <div class="sec-h"><span class="sec-n">2</span><h2>כך הכל מתחבר</h2></div>
+    <div class="sec-h"><span class="sec-n">4</span><h2>כך הכל מתחבר</h2></div>
     <p class="sec-p">במרכז כרטיס הבניין. כל קריאה, ספק ואישור נכתבים אליו, וכל מי שפותח אותו רואה את אותה תמונה.</p>
     <div class="card harmony reveal">
       <div class="orbit" aria-hidden="true">
@@ -416,7 +485,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 
   <!-- 3 -->
   <section id="screens">
-    <div class="sec-h"><span class="sec-n">3</span><h2>שלושה מסכים, לשלושה צדדים</h2></div>
+    <div class="sec-h"><span class="sec-n">5</span><h2>שלושה מסכים, לשלושה צדדים</h2></div>
     <p class="sec-p">המשרד רואה את כל הבניינים. הספק רואה רק את העבודות שלו. הוועד רואה רק את הבניין שלו.</p>
     <div class="vt" id="scrTabs" style="margin-bottom:12px"><button data-v="office" class="on">המשרד</button><button data-v="vendor">הספק</button><button data-v="vaad">ועד הבית</button></div>
 
@@ -465,27 +534,9 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
     </div>
   </section>
 
-  <!-- 4 -->
-  <section id="schedule">
-    <div class="sec-h"><span class="sec-n">4</span><h2>עבודות מתוזמנות: השירות שהוועד מקבל בלי לבקש</h2></div>
-    <p class="sec-p">לכל בניין לו״ז משלו. כל עבודה קבועה נפתחת לבד במועד שלה, הולכת לספק עם הצ׳קליסט, ומגיעה לוועד עם תמונות. 12 השבועות הקרובים:</p>
-    <div class="bchips" id="bchips"></div>
-    <div class="card sched reveal"><div class="weeks" id="weeks"></div></div>
-    <div class="reqs">
-      <div>
-        <div class="card req reveal" id="req"></div>
-      </div>
-      <div class="card chk reveal">
-        <h3>הסבב החודשי של איש האחזקה</h3>
-        <div class="sim" style="margin:0 0 6px">צ׳קליסט לכל בניין. מה שלא תקין נפתח כקריאה, עם תמונה.</div>
-        <div id="chk"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- 5 -->
   <section id="tender">
-    <div class="sec-h"><span class="sec-n">5</span><h2>מכרז קצר, כל ספק בשפה שלו</h2></div>
+    <div class="sec-h"><span class="sec-n">6</span><h2>מכרז קצר, כל ספק בשפה שלו</h2></div>
     <p class="sec-p">קריאה שצריכה הצעת מחיר יוצאת לכמה ספקים בבת אחת. כל אחד מקבל אותה בשפה שלו, והתשובות חוזרות למשרד בעברית.</p>
     <div class="wa">
       <div>
@@ -507,7 +558,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 
   <!-- 6 -->
   <section id="money">
-    <div class="sec-h"><span class="sec-n">6</span><h2>הכסף של כל קריאה, שקוף לכולם</h2></div>
+    <div class="sec-h"><span class="sec-n">7</span><h2>הכסף של כל קריאה, שקוף לכולם</h2></div>
     <p class="sec-p">בלי חישובים בסוף החודש: כל קריאה יודעת כמה עלתה, כמה חויבה וכמה נשאר לכם.</p>
     <div class="m3">
       <div class="card mc reveal">
@@ -538,7 +589,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 
   <!-- 7 -->
   <section id="trust">
-    <div class="sec-h"><span class="sec-n">7</span><h2>לפני שמתחילים: מה חשוב לדעת</h2></div>
+    <div class="sec-h"><span class="sec-n">8</span><h2>לפני שמתחילים: מה חשוב לדעת</h2></div>
     <p class="sec-p">את התשובות האלה מסכמים איתכם בכתב לפני שמתחילים.</p>
     <div class="faq">
       <div class="card"><div class="who">בעלות</div><h3>של מי הקוד והמידע?</h3><p>שלכם. המערכת נבנית עבורכם, והקוד, המידע וההיסטוריה של הבניינים שייכים לחברה. גם אם תמכרו אותה בעוד כמה שנים. כותבים את זה בהסכם.</p></div>
@@ -555,7 +606,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
 
   <!-- 8 -->
   <section id="start">
-    <div class="sec-h"><span class="sec-n">8</span><h2>איך מתחילים: שלב אחרי שלב</h2></div>
+    <div class="sec-h"><span class="sec-n">9</span><h2>איך מתחילים: שלב אחרי שלב</h2></div>
     <p class="sec-p">לא בונים הכל מראש. כל שלב עובד לבד, ואתם רואים אותו לפני שממשיכים לבא.</p>
     <div class="steps4">
       <div class="card"><h3>מערכת קריאות</h3><p>סוגי תקלות, שלבים, ספקים ומסך משרד. עדיין ידני, אבל מסודר ובמקום אחד.</p><span class="when">שבוע ראשון</span></div>
@@ -736,41 +787,62 @@ const B={
   ['שטיפת חדר מדרגות','קרלוס · שני וחמישי','#B44861','all2'],
   ['דחסנית','קרלוס · כל רביעי','#B44861','all'],
   ['גינון שוטף','סמיר · כל שבוע','#6b4fa0','all'],
-  ['גיזום העץ מול דירה 3','סמיר · כל שבועיים','#6b4fa0',[0,2,4,6,8,10]],
-  ['פרחים עונתיים','סמיר · כל 3 חודשים','#6b4fa0',[3]],
-  ['ריחן בלובי','מילוי פעם בחודש','#853049',[0,4,8]],
   ['סבב איש אחזקה','צ׳קליסט חודשי','#3f5fa8',[1,5,9]],
+  ['גיזום העץ מול דירה 3','סמיר · כל שבועיים','#6b4fa0',[0,2,4,6,8,10]],
+  ['ריחן בלובי','מילוי פעם בחודש','#853049',[0,4,8]],
+  ['שטיפת חניון','קרלוס · פעם בחודש','#B44861',[2,6,10]],
   ['משאבות מים','בדיקה רבעונית','#3f5fa8',[6]],
+  ['פרחים עונתיים','סמיר · כל 3 חודשים','#6b4fa0',[3]],
+  ['ניקוי מרזבים בגג','לפני החורף ואחרי גשם חזק','#3f5fa8',[0,5]],
+  ['הדברה','כל רבעון','#853049',[4]],
   ['מטפים וגלגלונים','בדיקה שנתית','#c2413b',[10]]]},
  gefen:{n:'הגפן 7',rows:[
   ['שטיפת חדר מדרגות','קרלוס · שני וחמישי','#B44861','all2'],
   ['פיר האשפה','קרלוס · כל שבוע','#B44861','all'],
   ['גינון שוטף','סמיר · כל שבוע','#6b4fa0','all'],
-  ['דשן','סמיר · כל חצי שנה','#6b4fa0',[5]],
   ['סבב איש אחזקה','צ׳קליסט חודשי','#3f5fa8',[2,6,10]],
   ['בדיקת גג אחרי גשם','סרגיי · אחרי גשם חזק','#3f5fa8',[1,7]],
+  ['משאבות מים','בדיקה רבעונית','#3f5fa8',[8]],
+  ['דשן','סמיר · כל חצי שנה','#6b4fa0',[5]],
+  ['ניקוי מאגר המים','פעם בשנה','#3f5fa8',[9]],
   ['שטיפת חניון','בקשת הוועד · ממתין לאישור','#a0a0a8',[3,7,11]]]},
  yam:{n:'מגדל הים',rows:[
   ['ניקיון יומי','צוות ניקיון · א׳–ה׳','#B44861','all2'],
   ['פיר האשפה','כל שבוע','#B44861','all'],
-  ['גנרטור','טיפול שנתי · 8.12','#c2413b',[0]],
-  ['גנרטור, הפעלה בעומס','כל חודש','#c2413b',[0,4,8]],
-  ['משאבות מים','בדיקה רבעונית','#3f5fa8',[3]],
   ['מעליות','טכנאי · פעם בחודש','#3f5fa8',[1,5,9]],
+  ['גנרטור, הפעלה בעומס','כל חודש','#c2413b',[0,4,8]],
   ['בריכה וחדר כושר','ניקיון ובדיקה · כל שבוע','#6b4fa0','all'],
+  ['ניקוי חלונות בלובי','פעם בחודש','#B44861',[2,6,10]],
+  ['משאבות מים','בדיקה רבעונית','#3f5fa8',[3]],
+  ['גנרטור','טיפול שנתי · 8.12','#c2413b',[0]],
   ['ביקורת מערכות כיבוי','חצי שנתית','#c2413b',[7]]]}};
-let bsel='herzl';
-function drawWeeks(){const b=B[bsel];
+let bsel='herzl',gstage=3;
+const GL={1:'בחודש הראשון',2:'אחרי חצי שנה',3:'אחרי שנה'};
+function drawWeeks(){const b=B[bsel],rows=b.rows.slice(0,Math.ceil(b.rows.length*gstage/3));
+ const visits=rows.reduce((t,r)=>t+(r[3]==='all2'?24:r[3]==='all'?12:r[3].length),0);
+ $('#growline').innerHTML=`${b.n}, ${GL[gstage]}: <b>${rows.length} סוגי עבודות קבועות</b> · <b>${visits} ביקורים</b> ב-12 השבועות הקרובים · נפתחו ידנית במשרד: <b>0</b>`;
  $('#bchips').innerHTML=Object.entries(B).map(([k,x])=>`<button class="${k===bsel?'on':''}" data-b="${k}">${x.n}</button>`).join('');
  $$('#bchips button').forEach(x=>x.onclick=()=>{bsel=x.dataset.b;drawWeeks();drawReq()});
- $('#weeks').innerHTML=`<div></div>${WK.map((w,i)=>`<div class="wh">${i===0?'השבוע':w}</div>`).join('')}`+b.rows.map(([n,s,c,w])=>`<div class="srow2"><div class="nm">${n}<small>${s}</small></div>${WK.map((_,i)=>{const on=w==='all'||w==='all2'||w.includes(i);return `<div class="cell ${i===0&&on?'now':''}" style="--c:${c}">${on?(w==='all2'?'<i></i><i></i>':'<i></i>'):''}</div>`}).join('')}</div>`).join('')}
+ $('#weeks').innerHTML=`<div></div>${WK.map((w,i)=>`<div class="wh">${i===0?'השבוע':w}</div>`).join('')}`+rows.map(([n,s,c,w])=>`<div class="srow2"><div class="nm">${n}<small>${s}</small></div>${WK.map((_,i)=>{const on=w==='all'||w==='all2'||w.includes(i);return `<div class="cell ${i===0&&on?'now':''}" style="--c:${c}">${on?(w==='all2'?'<i></i><i></i>':'<i></i>'):''}</div>`}).join('')}</div>`).join('')}
 let reqSt={};
 function drawReq(){const r=bsel==='gefen'?{t:'שטיפת חניון פעם בחודש',m:'ביקש: יואב מהוועד, דרך הקישור בקבוצת הוואטסאפ של הבניין',p:'₪380 לחודש'}:bsel==='yam'?{t:'ריסוס נגד יתושים בגינה, כל חודש בקיץ',m:'ביקשה: מיכל מהוועד, דרך הקישור בקבוצת הוואטסאפ',p:'₪250 לריסוס'}:{t:'החלפת שטיחון בכניסה, כל רבעון',m:'ביקשה: אורית, הגזברית',p:'₪180 לרבעון'};
  const s=reqSt[bsel];
  $('#req').innerHTML=`<h3>בקשה מהוועד: ${r.t}</h3><div class="meta">${r.m} · ${r.p}</div>${s?`<div class="st">${s}</div>`:`<div class="acts"><button class="btn sm pri" data-r="add">לאשר בתוספת מחיר</button><button class="btn sm" data-r="free">לאשר בלי תוספת</button><button class="btn sm" data-r="no">לא עכשיו</button></div>`}<div class="sim" style="margin-top:8px">ועדים מבקשים, המשרד מחליט. מה שאושר נכנס ללו״ז של הבניין ולחשבון החודשי.</div>`;
  $$('#req [data-r]').forEach(b=>b.onclick=()=>{const L={add:'אושר בתוספת מחיר. נכנס ללו״ז ולחשבון החודשי, והוועד קיבל הודעה.',free:'אושר בלי תוספת. נכנס ללו״ז, והוועד קיבל הודעה.',no:'נשלחה לוועד תשובה מנומסת. אפשר לחזור לבקשה בהמשך.'};reqSt[bsel]=L[b.dataset.r];drawReq();toast(L[b.dataset.r],()=>{delete reqSt[bsel];drawReq()})})}
 drawWeeks();drawReq();
+$$('#stage button').forEach(x=>x.onclick=()=>{gstage=+x.dataset.g;$$('#stage button').forEach(y=>y.classList.toggle('on',y===x));drawWeeks()});
 $('#chk').innerHTML=['נורות בחדר המדרגות ובחניון','מטפים: לחץ ותאריך','דלת חניון ושלט','משאבות ולוח חשמל','ניקוז בגג','קוד כניסה ואינטרקום'].map((x,i)=>`<label><input type="checkbox" ${i<3?'checked':''}>${x}</label>`).join('');
+
+/* 2 · calculator */
+function calc(){const B_=+$('#cB').value,S=+$('#cS').value,P=+$('#cP').value/100,W=+$('#cW').value;
+ $('#vB').textContent=B_;$('#vS').textContent=S;$('#vP').textContent=Math.round(P*100)+'%';$('#vW').textContent=nis(W);
+ const perT=B_/S,perN=perT/(1-P),cap=Math.round(B_/(1-P)),extra=cap-B_,costT=S*W/B_,costN=costT*(1-P),save=costT-costN;
+ $('#bT').style.width=(perT/perN*100)+'%';$('#bN').style.width='100%';
+ $('#oT').textContent=Math.round(perT);$('#oN').textContent=Math.round(perN);
+ $('#oCap').textContent=cap+' בניינים';$('#oExtra').textContent=extra>0?`עוד ${extra} בניינים, בלי לגייס`:'כמו היום';
+ $('#oCost').textContent=nis(Math.round(costN));$('#oCostT').textContent='היום '+nis(Math.round(costT));
+ $('#oSum').innerHTML=extra>0?`כלומר: <b>עוד ${extra} בניינים</b> עם אותו צוות, או <b>מחיר נמוך ב-${nis(Math.round(save))} בחודש</b> לכל בניין. בבניין קטן של 12 דירות זה ${nis(Math.round(save/12))} לדירה.`:'כשאף עבודה לא קורה לבד, כל בניין נוסף דורש עוד זמן של הצוות.'}
+['cB','cS','cP','cW'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
 
 /* 5 · tender */
 const WA=[
