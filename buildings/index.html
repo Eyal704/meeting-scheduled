@@ -648,7 +648,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:14px}
     </div>
     <div class="card book" id="book">
       <div><h3>רוצים לראות את זה על הבניינים שלכם?</h3><p>נקבע שיחה קצרה בזום, ניקח קריאה אמיתית מהשבוע שלכם ונראה איך היא נראית כאן.</p></div>
-      <a class="btn" href="https://cal.com/meeting-scheduled/45-min-meeting">לקביעת שיחה ←</a>
+      <a class="btn" id="bookBtn" href="https://cal.com/meeting-scheduled/buildings-call" target="_blank" rel="noopener">לקביעת שיחה עם נציג שירות ←</a>
     </div>
   </section>
 </main>
@@ -866,7 +866,7 @@ function calc(){const B_=+$('#cB').value,S=+$('#cS').value,P=+$('#cP').value/100
  $('#oT').textContent=Math.round(perT);$('#oN').textContent=Math.round(perN);
  $('#oCap').textContent=cap+' בניינים';$('#oExtra').textContent=extra>0?`עוד ${extra} בניינים, בלי לגייס`:'כמו היום';
  $('#oCost').textContent=nis(Math.round(costN));$('#oCostT').textContent='היום '+nis(Math.round(costT));
- $('#oSum').innerHTML=extra>0?`כלומר: <b>עוד ${extra} בניינים</b> עם אותו צוות, או <b>מחיר נמוך ב-${nis(Math.round(save))} בחודש</b> לכל בניין. בבניין קטן של 12 דירות זה ${nis(Math.round(save/12))} לדירה.`:'כשאף עבודה לא קורה לבד, כל בניין נוסף דורש עוד זמן של הצוות.'}
+ $('#oSum').innerHTML=extra>0?`כלומר: <b>עוד ${extra} בניינים</b> עם אותו צוות, או <b>מחיר נמוך ב-${nis(Math.round(save))} בחודש</b> לכל בניין. בבניין קטן של 12 דירות זה ${nis(Math.round(save/12))} לדירה.`:'כשאף עבודה לא קורה לבד, כל בניין נוסף דורש עוד זמן של הצוות.';const bb=document.getElementById('bookBtn');if(bb)bb.href='https://cal.com/meeting-scheduled/buildings-call?calc='+encodeURIComponent(B_+' → '+cap+' (+'+extra+')')}
 ['cB','cS','cP','cW'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
 
 /* 6 · tender: one chat per vendor, Hebrew first */
