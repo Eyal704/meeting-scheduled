@@ -80,6 +80,8 @@ h3 { font-size: 1.38rem; font-weight: 600; letter-spacing: -.015em; }
 .domain p { margin: .8rem 0 1.5rem; }
 .domain a { margin-top: auto; align-self: start; font-size: .92rem; }
 .domain .product-link { position: relative; z-index: 1; font: inherit; color: var(--green); }
+.domain-demo { margin-top: .6rem; font-size: .92rem; font-weight: 600; }
+.domain-demo .product-link { color: var(--rose); }
 .domain > a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
 .domain-preview { margin-block: auto 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fafbf9; font-size: .8rem; line-height: 1.4; }
 .domain-preview + a { margin-top: 0; }
@@ -158,6 +160,12 @@ footer { padding: 2.25rem 0; }
 .path { gap: .55rem; flex-wrap: wrap; font-size: .9rem; color: var(--muted); margin-block-end: 1.5rem; }
 .interior { padding-block: clamp(2rem,4.5vw,4.3rem); }
 .interior h1 { max-width: 23ch; }
+.cleanrooms-demo { align-items: center; text-decoration: none; }
+.cleanrooms-demo:hover { color: inherit; }
+.cleanrooms-demo h2 { margin-top: .5rem; }
+.cleanrooms-demo .textlink { display: inline-block; margin-top: 1rem; text-decoration: underline; }
+.cleanrooms-demo:hover .textlink { color: var(--rose); }
+.cleanrooms-demo img { display: block; width: 100%; height: auto; border-radius: 18px; }
 @media(max-width: 880px) {
   .bar .links, .desktop-login { display: none; }
   .mobile-menu { display: block; }
