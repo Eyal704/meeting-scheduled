@@ -30,6 +30,12 @@ body{background:var(--bg)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ce607d;outline-offset:3px}
 .btn.pri:hover{background:var(--rose2);border-color:var(--rose2)}
 
+/* film */
+.film-sec{padding:36px 0 8px}
+.film{max-width:920px;margin:0 auto}
+.film video{width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#2a1f24;box-shadow:0 18px 50px -24px #4825306b}
+.film figcaption{margin-top:9px;color:var(--muted);font-size:13.5px;text-align:center}
+
 /* sound familiar */
 .pattern{display:flex;gap:14px;align-items:flex-start;padding:18px 22px;margin-bottom:16px;border-color:var(--rose-b);background:var(--rose-t)}
 .pattern b{font-size:20px;font-weight:800;display:block}
@@ -141,16 +147,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ce60
 
 <header class="hero"><div class="wrap hero-one">
   <h1>העבודה הבאה שלכם<br><span>כבר ברשימת הלקוחות</span></h1>
-  <p class="lead">לקוח שעשיתם לו התקנה, טיפול או תיקון יצטרך אתכם שוב. המערכת יודעת מתי, ושולחת לו הודעה אישית בשמכם, לפי מה שעשיתם אצלו. אתם מקבלים עבודות ביומן, בלי שמישהו במשרד יעבור על אקסל.</p>
+  <p class="lead">לקוח שעשיתם לו התקנה, טיפול או תיקון יצטרך אתכם שוב. התאריך של כל עבודה כבר רשום אצלכם, אז הודעה אישית בשמכם יוצאת לו בזמן הנכון, לפי מה שעשיתם אצלו. אתם מקבלים עבודות ביומן, בלי שמישהו במשרד יעבור על אקסל.</p>
   <div class="chips">
     <span class="chip">לפי <b>מה שעשיתם</b> אצל כל לקוח</span>
     <span class="chip"><b>וואטסאפ</b> אישי, לא SMS</span>
     <span class="chip">אתם <b>מחליטים</b> כמה אוטומטי</span>
   </div>
-  <div class="cta"><a class="btn pri" href="#calc">למחשבון הכנסות</a><a class="btn" href="#whatsapp">הדגמת וואטסאפ</a></div>
+  <div class="cta"><a class="btn pri" href="#calc">למחשבון הכנסות</a><a class="btn" href="#film">לסרטון</a><a class="btn" href="#whatsapp">הדגמת וואטסאפ</a></div>
 </div></header>
 
 <main class="wrap">
+  <section id="film" class="film-sec" aria-label="הסרטון">
+    <figure class="film">
+      <video controls playsinline preload="none" controlslist="nodownload" poster="poster.jpg?v=1" aria-label="הסרטון: העבודה הבאה שלכם כבר ברשימה">
+        <source src="film.mp4?v=1" type="video/mp4">
+      </video>
+      <figcaption>הסרטון<span aria-hidden="true"> · </span>47 שניות</figcaption>
+    </figure>
+  </section>
+
   <section id="whatsapp">
     <div class="sec-h"><span class="sec-n">1</span><h2>מה הלקוח רואה בוואטסאפ?</h2></div>
     <p class="sec-p">רונית מקבלת תזכורת לטיפול במזגנים ובוחרת מועד מתוך השיחה.</p>
