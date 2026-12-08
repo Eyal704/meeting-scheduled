@@ -472,8 +472,29 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 @media(max-width:560px){.o6{width:calc(100vw - 130px)}.steps4{grid-template-columns:1fr}.topbar .links{display:none}.brand .by{display:none}}
 
 /* film at the end */
-.filmcard{padding:10px;overflow:hidden;max-width:880px;margin:0 auto}
-.filmcard video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:16/9}
+
+/* opening: title and text beside the video cover */
+.hero{padding:52px 0 24px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(28px,4vw,56px);grid-template-areas:"title film" "intro film" "features features";align-items:center}
+.hero-grid h1{grid-area:title;font-size:clamp(36px,4.05vw,48px);margin:0 0 14px}
+.hero-grid .lead{grid-area:intro;font-size:19px}
+.hero-grid .chips{grid-area:features;justify-content:center;margin-top:32px}
+.hero-film{grid-area:film;display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:pointer;border-radius:20px;overflow:hidden;scroll-margin-top:78px;box-shadow:0 10px 28px rgba(48,22,32,.14);font:inherit;text-align:inherit}
+.hero-film img,.hero-film video{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.hero-film.playing{cursor:auto}
+.hero-film:focus-visible{outline:3px solid var(--rose);outline-offset:5px}
+.film-link{position:absolute;bottom:6%;left:5%;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:40px;background:#fff;color:var(--ink);font-size:clamp(14px,1.35vw,17px);font-weight:700;box-shadow:0 3px 14px rgba(0,0,0,.2)}
+.film-icon{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--rose)}
+.film-icon::before{content:"";margin-left:3px;border:solid transparent;border-width:.37em 0 .37em .58em;border-left-color:#fff}
+.hero-film:hover .film-icon{background:var(--rose2)}
+@media(max-width:900px){
+  .hero-grid{max-width:680px;grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "film" "intro" "features";text-align:center}
+  .hero-grid h1{font-size:clamp(29px,7.8vw,42px);margin-bottom:20px}
+  .hero-grid .lead{margin:0 auto}
+  .hero-film{margin-bottom:20px;border-radius:16px}
+  .hero-grid .chips{margin-top:20px}
+}
+@media(max-width:500px){.hero{padding:35px 0 22px}.hero-grid .lead{font-size:17px}.film-link{gap:7px;font-size:13px;padding:5px 11px 5px 6px}}
 </style>
   <script defer src="https://reach.meeting-scheduled.com/site-analytics/track.js"></script>
 </head>
@@ -483,9 +504,16 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
   <div class="links"><a class="back" href="#trust">לפני שמחברים</a><a class="back pri" href="#start">איך מתחילים</a></div>
 </div></div>
 
-<header class="hero"><div class="wrap hero-one">
-  <div>
+<header class="hero">
+  <div class="wrap hero-grid">
     <h1>החשבונית נשלחה.<br><span>מה עם הכסף?</span></h1>
+    <button type="button" class="hero-film" id="film" aria-label="לצפייה בסרטון של Paid, דקה וחצי">
+      <img src="../paid-cover.jpg?v=13" width="1280" height="720" fetchpriority="high" alt="">
+      <span class="film-link">
+        <span>לצפייה בסרטון של <bdi>Paid</bdi> · דקה וחצי</span>
+        <span class="film-icon" aria-hidden="true"></span>
+      </span>
+    </button>
     <p class="lead">עם <bdi>Paid</bdi> אתם יודעים מה שולם, מה עדיין פתוח ולמי באמת צריך לחזור היום. ירדן, סוכנת הגבייה, מתקשרת, עוקבת אחרי מצב החשבוניות, מוודאת מה שולם וסוגרת את החוב אחרי התאמה בבנק.</p>
     <div class="chips">
       <span class="chip">מתחברת ל<b>פריוריטי</b> או ל-ERP שלכם</span>
@@ -493,21 +521,22 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
       <span class="chip">כל העברה <b>מותאמת בבנק</b></span>
     </div>
   </div>
-</div></header>
+</header>
+<script>
+(function(){
+  var b=document.getElementById('film'); if(!b) return;
+  b.addEventListener('click',function(){
+    var w=document.createElement('div'); w.className='hero-film playing'; w.id='film';
+    w.innerHTML='<video controls autoplay playsinline preload="auto" controlslist="nodownload" draggable="false" oncontextmenu="return false" poster="../paid-cover.jpg?v=13" aria-label="הסרטון של Paid">'
+      +'<source src="../film.mp4?v=15" type="video/mp4">'
+      +'<track kind="captions" label="עברית" srclang="he" src="../film-he.vtt?v=13"></video>';
+    b.replaceWith(w);
+    var v=w.querySelector('video'); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+  });
+})();
+</script>
 
 <main class="wrap">
-  <section id="film">
-    <div class="sec-h"><h2><bdi>Paid</bdi> בדקה וחצי</h2></div>
-    <p class="sec-p" style="padding-inline-start:0">סרטון קצר: חשבונית אחת, מהרגע שהיא יוצאת ועד שהכסף בבנק.</p>
-    <div class="card filmcard">
-      <video controls playsinline preload="none" controlslist="nodownload" draggable="false"
-               oncontextmenu="return false" ondragstart="return false" style="-webkit-touch-callout: none" poster="../paid-cover.jpg?v=13" aria-label="הסרטון של Paid">
-        <source src="../film.mp4?v=15" type="video/mp4">
-        <track kind="captions" label="עברית" srclang="he" src="../film-he.vtt?v=13">
-      </video>
-    </div>
-  </section>
-
   <section id="flow">
     <div class="sec-h"><span class="sec-n">1</span><h2>חשבונית אחת, מהאיחור ועד שהכסף נכנס</h2></div>
     <p class="sec-p">בוחרים מה הלקוח ענה, ועוברים שלב אחרי שלב כדי לראות מה <bdi>Paid</bdi> עושה.</p>
