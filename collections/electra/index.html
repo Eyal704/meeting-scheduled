@@ -51,17 +51,25 @@ section{padding:40px 0;scroll-margin-top:64px}
 .back{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap}
 
 /* hero */
-.hero{padding:64px 0 36px}
-.hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-.hero-one{max-width:820px;margin:0 auto;text-align:center}
-.hero-one h1{margin-top:6px}.hero-one .lead{margin:0 auto}.hero-one .chips,.hero-one .cta{justify-content:center}
+.hero{padding:52px 0 24px}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  column-gap:clamp(28px,4vw,56px);
+  grid-template-areas:"title film" "intro film" "actions film" "features features";
+  align-items:center;
+}
+.hero-grid h1{grid-area:title}
+.hero-grid .lead{grid-area:intro}
+.hero-grid .cta{grid-area:actions}
+.hero-grid .chips{grid-area:features;justify-content:center;margin-top:32px}
 .harmony{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:24px}
 .harmony ul{margin:0;padding-inline-start:18px;line-height:1.85;font-size:16px}
 @media(max-width:900px){.harmony{grid-template-columns:1fr}}
 .kicker{display:inline-flex;gap:8px;align-items:center;background:var(--rose-t);color:var(--rose2);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
-.hero h1{font-size:60px;font-weight:800;margin:14px 0 16px;letter-spacing:-.8px;line-height:1.15}
+.hero h1{font-size:clamp(36px,4.05vw,48px);font-weight:800;margin:0 0 14px;letter-spacing:-.8px;line-height:1.15}
 .hero h1 span{color:var(--rose)}
-.lead{font-size:22px;line-height:1.65;color:#3a3a40;max-width:700px}
+.lead{font-size:20px;line-height:1.6;color:#3a3a40;max-width:700px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14.5px;font-weight:500}
 .chip b{color:var(--rose)}
@@ -375,7 +383,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 .reveal.in{opacity:1;transform:none}
 
 @media(max-width:900px){
-  .hero-g,.console,.mailwrap,.wa{grid-template-columns:1fr}
+  .console,.mailwrap,.wa{grid-template-columns:1fr}
   .golinks{grid-template-columns:1fr 1fr}.tpls{grid-template-columns:1fr}
   .phone{max-width:340px;margin:0 auto}
   .groups,.dec{grid-template-columns:1fr}
@@ -462,9 +470,66 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 @media(max-width:900px){.why3,.faq{grid-template-columns:1fr}.todayq{font-size:21px}}
 @media(max-width:560px){.o6{width:calc(100vw - 130px)}.steps4{grid-template-columns:1fr}.topbar .links{display:none}.brand .by{display:none}}
 
-/* film at the end */
-.filmcard{padding:10px;overflow:hidden;max-width:880px;margin:0 auto}
-.filmcard video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:16/9}
+/* The existing film opens on the Paid page. */
+.hero-film{
+  grid-area:film;
+  display:block;
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  scroll-margin-top:78px;
+  box-shadow:0 10px 28px rgba(48,22,32,.14);
+}
+.hero-film img{width:100%;height:auto;display:block}
+.hero-film:focus-visible{outline:3px solid var(--rose);outline-offset:5px}
+.film-link{
+  position:absolute;
+  bottom:6%;
+  left:5%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 14px 7px 8px;
+  border-radius:40px;
+  background:#fff;
+  color:var(--ink);
+  font-size:clamp(14px,1.35vw,17px);
+  font-weight:700;
+  box-shadow:0 3px 14px rgba(0,0,0,.2);
+}
+.film-icon{
+  display:grid;
+  place-items:center;
+  width:2em;
+  height:2em;
+  border-radius:50%;
+  background:var(--rose);
+}
+.film-icon::before{
+  content:"";
+  margin-left:3px;
+  border:solid transparent;
+  border-width:.37em 0 .37em .58em;
+  border-left-color:white;
+}
+.hero-film:hover .film-icon{background:var(--rose2)}
+@media(max-width:900px){
+  .hero-grid{
+    max-width:680px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"title" "film" "intro" "actions" "features";
+    text-align:center;
+  }
+  .hero-grid h1{font-size:clamp(29px,7.8vw,42px);margin-bottom:20px}
+  .hero-film{margin-bottom:20px;border-radius:16px}
+  .hero-grid .cta{justify-content:center}
+  .hero-grid .chips{margin-top:20px}
+}
+@media(max-width:500px){
+  .hero-grid .lead{font-size:17px}
+  .hero-grid .btn{font-size:15px;padding:10px 12px}
+  .film-link{gap:7px;font-size:13px;padding:5px 11px 5px 6px}
+}
 /* Electra demo */
 #console .simnote{font-size:14px;color:var(--muted)}
 .brand .electra{font-size:14px;font-weight:600;margin-inline-start:8px;color:var(--rose2)}
@@ -482,9 +547,6 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 .tr .msg small bdi{font-size:11px;margin-inline-start:6px;font-weight:400}
 #trBox2 .dialogue,.pane2 .dialogue{max-height:395px;overflow:auto;scrollbar-width:thin;padding:3px}
 .mail .mbtn{border:0}
-.filmcard a{display:block;position:relative;text-decoration:none;text-align:center}
-.filmcard img{width:100%;height:auto;display:block;border-radius:12px}
-.filmcard .btn{margin:12px auto 4px}
 #waNext:disabled{opacity:.65;cursor:default}
 #waSummary{margin-bottom:10px}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -498,18 +560,26 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
   <div class="links"><a class="back" href="#trust">לפני שמחברים</a><a class="back pri" href="#start">איך מתחילים</a></div>
 </div></div>
 
-<header class="hero"><div class="wrap hero-one">
-  <div>
+<header class="hero">
+  <div class="wrap hero-grid">
     <h1>חשבונית השירות נשלחה.<br><span>מה עם הכסף?</span></h1>
+    <a class="hero-film" id="film" href="../flow/#film" target="_blank" rel="noopener"
+       aria-label="צפייה בסרט ההסבר הכללי של Paid, דקה וחצי, נפתח בלשונית חדשה">
+      <img src="../paid-cover.jpg?v=13" width="1280" height="720" fetchpriority="high" alt="">
+      <span class="film-link">
+        <span>לצפייה בסרט של <bdi>Paid</bdi> · דקה וחצי <span aria-hidden="true">↗</span></span>
+        <span class="film-icon" aria-hidden="true"></span>
+      </span>
+    </a>
     <p class="lead">ההודעה והקישור לתשלום שאתם כבר שולחים ממשיכים כרגיל. <bdi>Paid</bdi> מטפלת במי שקיבל ולא שילם: ירדן מתקשרת בשם אלקטרה מעליות, מוודאת מי מטפל בחשבוניות ושולחת את הפירוט שביקשו. כשנכנסת העברה, <bdi>Paid</bdi> בודקת לאילו חשבוניות היא שייכת.</p>
+    <div class="cta"><a class="btn pri" href="#console">לשיחות של ירדן</a><a class="btn" href="#whatsapp">לשיחה בוואטסאפ</a></div>
     <div class="chips">
       <span class="chip">מתחברת ל<b>פריוריטי</b> או ל-ERP שלכם</span>
       <span class="chip">שיחות <b>מהמספר שלכם</b>, בשעות שאתם קובעים</span>
       <span class="chip">כל העברה <b>מותאמת בבנק</b></span>
     </div>
-    <div class="cta"><a class="btn pri" href="#console">לשיחות של ירדן</a><a class="btn" href="#whatsapp">לשיחה בוואטסאפ</a></div>
   </div>
-</div></header>
+</header>
 
 <main class="wrap">
   <section id="flow">
@@ -718,11 +788,6 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
     </div>
   </section>
 
-  <section id="film">
-    <div class="sec-h"><h2><bdi>Paid</bdi> בדקה וחצי</h2></div>
-    <p class="sec-p" style="padding-inline-start:0">סרט ההסבר הכללי של <bdi>Paid</bdi> מציג דוגמה נפרדת. השיחות המותאמות לאלקטרה מעליות נמצאות <a class="jump" href="#console">בלוח הגבייה</a>.</p>
-    <div class="card filmcard"><a href="../flow/#film" target="_blank" rel="noopener"><img src="../paid-cover.jpg?v=13" loading="lazy" width="1280" height="720" alt="סרט ההסבר של Paid"><span class="btn pri">לסרט ההסבר בעמוד המקורי ↗</span></a></div>
-  </section>
 </main>
 <footer class="foot"><div class="wrap"><bdi>Paid</bdi> מאת MeetingScheduled · הדגמה עצמאית עבור אלקטרה מעליות. אין חיבור לנתוני אמת, אין חיוג או שליחה ואין סליקה.<br>פרויקטים באתר אלקטרה מעליות · <a href="https://www.electra-elevators.co.il/פרוייקטים/מעליות/אמות_אטריום">אמות אטריום</a> · <a href="https://www.electra-elevators.co.il/פרוייקטים/מעליות/מידטאון">מידטאון</a> · <a href="https://www.electra-elevators.co.il/פרוייקטים/מעליות/מגדל_משה_אביב">מגדל משה אביב</a></div></footer>
 
