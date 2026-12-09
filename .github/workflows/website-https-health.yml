@@ -1,0 +1,71 @@
+name: Website HTTPS health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 6 * * *'
+permissions: {}
+jobs:
+  tls:
+    name: Certificate and connection checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public website and hosting certificates
+        shell: python
+        run: |
+          import datetime
+          import http.client
+          import socket
+          import ssl
+          import sys
+          import urllib.parse
+
+          www = "www.meeting-scheduled.com"
+          apex = "meeting-scheduled.com"
+          context = ssl.create_default_context()
+          threshold = datetime.datetime.now(datetime.timezone.utc).timestamp() + 14 * 86400
+          failures = []
+
+          def check_certificate(host, address):
+              with socket.create_connection((address, 443), timeout=12) as raw:
+                  with context.wrap_socket(raw, server_hostname=host) as connection:
+                      expiry = connection.getpeercert()["notAfter"]
+                      print(f"{host} via {address}: expires {expiry}")
+                      if ssl.cert_time_to_seconds(expiry) < threshold:
+                          raise ValueError(f"{host} certificate expires within 14 days")
+
+          def check_page():
+              connection = http.client.HTTPSConnection(www, timeout=12, context=context)
+              try:
+                  connection.request("GET", "/angar/")
+                  response = connection.getresponse()
+                  if response.status != 200:
+                      raise ValueError(f"Angar returned {response.status}")
+              finally:
+                  connection.close()
+
+          def check_redirect(host):
+              connection = http.client.HTTPConnection(host, timeout=12)
+              try:
+                  connection.request("HEAD", "/angar/")
+                  response = connection.getresponse()
+                  target = urllib.parse.urlsplit(response.getheader("Location", ""))
+                  if (response.status not in (301, 302, 307, 308) or
+                      target.scheme != "https" or target.hostname not in (apex, www) or
+                      target.path != "/angar/"):
+                      raise ValueError(f"{host} does not redirect directly to secure Angar URL")
+              finally:
+                  connection.close()
+
+          checks = [(check_page, ())]
+          for host in (www, apex):
+              checks.extend([(check_certificate, (host, host)),
+                             (check_certificate, (host, "eyal704.github.io")),
+                             (check_redirect, (host,))])
+          for check, arguments in checks:
+              try:
+                  check(*arguments)
+              except (OSError, ValueError, http.client.HTTPException) as error:
+                  failures.append(f"{check.__name__}{arguments}: {error}")
+          if failures:
+              sys.exit("\n".join(failures))
